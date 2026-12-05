@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080f">
+<title>Tarjetas regalo Fluyt: canjear y comprar</title>
+<meta name="description" content="Inicia sesión para canjear tarjetas regalo Fluyt, comprar tarjetas, consultar tus códigos y revisar los términos.">
+<meta name="author" content="aXolotl Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://fluytapp.github.io/gift/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fluyt">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tarjetas regalo Fluyt: canjear y comprar">
+<meta property="og:description" content="Inicia sesión para canjear tarjetas regalo Fluyt, comprar tarjetas y consultar tus códigos.">
+<meta property="og:url" content="https://fluytapp.github.io/gift/">
+<meta property="og:image" content="https://fluytapp.github.io/assets/img/fluyt.png">
+<meta property="og:image:alt" content="Fluyt">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tarjetas regalo Fluyt">
+<meta name="twitter:description" content="Canjea un código Fluyt y añade gemas a tu cuenta.">
+<meta name="twitter:image" content="https://fluytapp.github.io/assets/img/fluyt.png">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fluytapp.github.io/gift/#webpage",
+      "url": "https://fluytapp.github.io/gift/",
+      "name": "Tarjetas regalo Fluyt: canjear y comprar",
+      "description": "Inicia sesión para canjear tarjetas regalo Fluyt, comprar tarjetas y consultar tus códigos.",
+      "inLanguage": "es",
+      "isPartOf": { "@id": "https://fluytapp.github.io/#website" },
+      "breadcrumb": { "@id": "https://fluytapp.github.io/gift/#breadcrumb" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fluytapp.github.io/#website",
+      "url": "https://fluytapp.github.io/",
+      "name": "Fluyt",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fluytapp.github.io/gift/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Fluyt", "item": "https://fluytapp.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Tarjetas regalo", "item": "https://fluytapp.github.io/gift/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#05080f;
+  --bg-2:#080d17;
+  --surface:#0b1220;
+  --surface-2:#0f1828;
+  --surface-3:#16223a;
+
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.15);
+
+  --text:#e9f0f8;
+  --text-2:#a5b4c8;
+  --muted:#6b7c93;
+
+  --accent:#3b82f6;
+  --accent-2:#2563eb;
+  --accent-soft:rgba(59,130,246,.14);
+
+  --gold:#f0b429;
+  --gold-soft:rgba(240,180,41,.10);
+
+  --success:#34d399;
+  --success-soft:rgba(52,211,153,.10);
+  --danger:#f87171;
+  --danger-soft:rgba(248,113,113,.10);
+
+  --radius:16px;
+  --radius-sm:11px;
+  --radius-xs:9px;
+
+  --shadow-lg:0 24px 60px -24px rgba(0,0,0,.85);
+  --shadow-md:0 10px 30px -12px rgba(0,0,0,.7);
+
+  --ease:cubic-bezier(.2,.9,.3,1);
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  min-height:100dvh;
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 560px at 50% -18%, rgba(59,130,246,.13), transparent 70%),
+    radial-gradient(900px 480px at 108% 4%, rgba(240,180,41,.055), transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+body.no-scroll{overflow:hidden}
+
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+::selection{background:rgba(59,130,246,.35)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.10);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.20);background-clip:content-box}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+.app{
+  max-width:800px;
+  margin:0 auto;
+  padding:0 16px 56px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 -16px 28px;
+  padding:12px 16px;
+  background:rgba(5,8,15,.82);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--border);
+}
+
+.topbar-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 13px;
+  border:1px solid var(--border-strong);
+  border-radius:9px;
+  background:var(--surface-2);
+  color:var(--text);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  transition:background .18s,border-color .18s;
+}
+.topbar-link:hover{background:var(--surface-3);border-color:var(--border-strong)}
+
+.brand-text{
+  margin:0;
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:-.015em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.auth-panel{max-width:440px;margin:0 auto}
+.auth-loading{margin:0;color:var(--text-2);text-align:center}
+.auth-error{
+  margin:0 0 16px;
+  color:#ffc9c9;
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ---------- Tabs ---------- */
+.tabs{
+  display:flex;
+  gap:4px;
+  padding:4px;
+  margin-bottom:18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+
+.tab{
+  flex:1 0 auto;
+  padding:10px 14px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:var(--text-2);
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:-.005em;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.035)}
+.tab[aria-selected="true"]{
+  color:#dbe9ff;
+  background:linear-gradient(180deg,rgba(59,130,246,.24),rgba(59,130,246,.10));
+  border-color:rgba(59,130,246,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+/* ---------- Panels ---------- */
+.panel{display:none}
+.panel.is-active{display:block;animation:fade .28s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Card ---------- */
+.card{
+  background:linear-gradient(180deg,var(--surface),var(--bg-2));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03), var(--shadow-md);
+}
+.card + .card{margin-top:16px}
+
+.card-head{margin-bottom:22px}
+.card-head h2{
+  margin:0 0 6px;
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:-.022em;
+}
+.card-head p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--text-2);
+  line-height:1.55;
+  max-width:56ch;
+}
+.card-head--row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.field{display:block;margin-bottom:18px}
+.field-label{
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-2);
+}
+.input{
+  width:100%;
+  padding:13px 14px;
+  border-radius:var(--radius-sm);
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  font:inherit;
+  font-size:15px;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.input::placeholder{color:var(--muted)}
+.input:hover{border-color:rgba(255,255,255,.12)}
+.input:focus{
+  outline:none;
+  background:var(--surface-2);
+  border-color:rgba(59,130,246,.65);
+  box-shadow:0 0 0 3px rgba(59,130,246,.16);
+}
+textarea.input{resize:vertical;min-height:78px;line-height:1.5}
+
+.code-input{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:15px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:13px 18px;
+  border:1px solid transparent;
+  border-radius:var(--radius-sm);
+  font-size:14.5px;
+  font-weight:600;
+  letter-spacing:-.005em;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .12s var(--ease),background .18s,border-color .18s,box-shadow .18s,opacity .18s;
+}
+.btn:active:not([disabled]){transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.btn-primary{
+  background:linear-gradient(180deg,#4b8df8,#2563eb);
+  color:#fff;
+  box-shadow:0 8px 22px -10px rgba(59,130,246,.95), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.btn-primary:hover:not([disabled]){background:linear-gradient(180deg,#5a97ff,#2f6df0)}
+
+.btn-ghost{
+  background:var(--surface-2);
+  border-color:var(--border);
+  color:var(--text);
+}
+.btn-ghost:hover:not([disabled]){background:var(--surface-3);border-color:var(--border-strong)}
+
+.btn-gold{
+  background:linear-gradient(180deg,#f7c94f,#e0a018);
+  color:#241a00;
+  box-shadow:0 8px 22px -10px rgba(240,180,41,.95), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-gold:hover:not([disabled]){filter:brightness(1.05)}
+
+.btn-sm{
+  width:auto;
+  padding:8px 12px;
+  font-size:12.5px;
+  border-radius:var(--radius-xs);
+  gap:6px;
+}
+.btn-sm svg{opacity:.85}
+
+.spinner{
+  width:15px;height:15px;
+  flex:0 0 auto;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.28);
+  border-top-color:currentColor;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   COMPRAR — SELECTOR DE IMPORTE
+   ============================================================ */
+.balance-line{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  margin-bottom:20px;
+  border-radius:var(--radius-sm);
+  background:var(--bg-2);
+  border:1px solid var(--border);
+}
+.balance-line span:first-child{font-size:13px;color:var(--text-2)}
+.balance-line strong{
+  font-size:18px;
+  font-weight:600;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+
+.amount-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.amount{
+  position:relative;
+  padding:18px 10px 16px;
+  border-radius:14px;
+  background:var(--bg-2);
+  border:1.5px solid var(--border);
+  color:var(--text);
+  text-align:center;
+  cursor:pointer;
+  transition:transform .16s var(--ease),border-color .18s,background .18s,box-shadow .18s;
+}
+.amount:hover{border-color:var(--border-strong);background:var(--surface-2);transform:translateY(-2px)}
+.amount .amt{
+  display:block;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-.03em;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+}
+.amount .lbl{
+  display:block;
+  margin-top:5px;
+  font-size:11.5px;
+  color:var(--muted);
+  letter-spacing:.01em;
+}
+.amount[aria-pressed="true"]{
+  border-color:rgba(240,180,41,.70);
+  background:rgba(240,180,41,.09);
+  box-shadow:0 0 0 3px rgba(240,180,41,.13);
+}
+.amount[aria-pressed="true"]::after{
+  content:"";
+  position:absolute;
+  top:9px;right:9px;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 8px rgba(240,180,41,.9);
+}
+
+/* ---------- Detalle de compra ---------- */
+.buy-details{
+  margin-top:22px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+  animation:fade .26s var(--ease);
+}
+
+.summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  margin-bottom:20px;
+  border-radius:var(--radius-sm);
+  background:rgba(240,180,41,.06);
+  border:1px solid rgba(240,180,41,.22);
+}
+.summary-label{font-size:13px;color:var(--text-2)}
+.summary-value{
+  font-size:17px;
+  font-weight:600;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+
+.alert{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:12px 14px;
+  margin-bottom:18px;
+  border-radius:var(--radius-sm);
+  font-size:13px;
+  line-height:1.5;
+}
+.alert svg{flex:0 0 auto;margin-top:1px}
+.alert-error{
+  background:var(--danger-soft);
+  border:1px solid rgba(248,113,113,.28);
+  color:#ffc9c9;
+}
+
+.actions{display:flex;gap:10px;margin-top:22px}
+
+/* ============================================================
+   MIS TARJETAS
+   ============================================================ */
+.segmented{
+  display:flex;
+  gap:4px;
+  padding:4px;
+  margin-bottom:18px;
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.seg{
+  flex:1;
+  padding:9px 8px;
+  border:1px solid transparent;
+  border-radius:var(--radius-xs);
+  background:transparent;
+  color:var(--text-2);
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.seg:hover{color:var(--text)}
+.seg.is-active{
+  background:var(--surface-3);
+  border-color:var(--border);
+  color:var(--text);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.cards-list{display:flex;flex-direction:column;gap:12px}
+
+.gift-card{
+  position:relative;
+  padding:16px;
+  border-radius:14px;
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  transition:border-color .18s,background .18s;
+}
+.gift-card:hover{background:var(--surface-2)}
+.gift-card.is-redeemed{border-left-color:var(--success)}
+.gift-card.is-received{border-left-color:var(--accent)}
+
+.gc-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.gc-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;
+  letter-spacing:.06em;
+  color:var(--text);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.badge{
+  flex:0 0 auto;
+  padding:4px 9px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  line-height:1.4;
+  border:1px solid transparent;
+}
+.badge-active{background:rgba(240,180,41,.12);border-color:rgba(240,180,41,.28);color:var(--gold)}
+.badge-redeemed{background:var(--success-soft);border-color:rgba(52,211,153,.28);color:var(--success)}
+.badge-received{background:var(--accent-soft);border-color:rgba(59,130,246,.30);color:#9cc3ff}
+
+.gc-amount{
+  font-size:19px;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+.gc-amount small{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+
+.gc-meta{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.gc-meta strong{color:var(--text-2);font-weight:500}
+
+.gc-note{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  font-size:12.5px;
+  color:var(--text-2);
+  font-style:italic;
+}
+
+.gc-actions{display:flex;gap:8px;margin-top:14px}
+
+/* ---------- Estados vacíos / carga ---------- */
+.empty-state{
+  padding:44px 20px;
+  text-align:center;
+}
+.empty-state .ico{
+  display:grid;
+  place-items:center;
+  width:56px;height:56px;
+  margin:0 auto 16px;
+  border-radius:16px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+.empty-state h4{
+  margin:0 0 6px;
+  font-size:14.5px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.empty-state p{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.skeleton{
+  height:104px;
+  border-radius:14px;
+  background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 37%,var(--surface) 63%);
+  background-size:400% 100%;
+  animation:shimmer 1.4s ease infinite;
+}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* ============================================================
+   TÉRMINOS
+   ============================================================ */
+.doc{max-width:66ch}
+.doc h3{
+  margin:0 0 10px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--gold);
+  letter-spacing:-.005em;
+}
+.doc section + section{margin-top:26px}
+.doc p{
+  margin:0 0 10px;
+  font-size:13.5px;
+  color:var(--text-2);
+  line-height:1.7;
+}
+.doc ul{
+  margin:0;
+  padding-left:18px;
+  font-size:13.5px;
+  color:var(--text-2);
+  line-height:1.8;
+}
+.doc li::marker{color:var(--muted)}
+
+.doc-danger{
+  margin-top:26px;
+  padding:16px 18px;
+  border-radius:var(--radius-sm);
+  background:var(--danger-soft);
+  border:1px solid rgba(248,113,113,.26);
+}
+.doc-danger h3{color:#ffb4b4}
+.doc-danger ul{color:#ffc9c9}
+.doc-danger li::marker{color:rgba(248,113,113,.6)}
+
+.doc-footer{
+  margin-top:32px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+.toast-region{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  z-index:300;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  width:calc(100% - 32px);
+  max-width:420px;
+  pointer-events:none;
+}
+.toast{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:13px 15px;
+  border-radius:12px;
+  background:rgba(17,24,39,.96);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  font-size:13.5px;
+  line-height:1.45;
+  color:var(--text);
+  pointer-events:auto;
+  animation:toastIn .3s var(--ease);
+}
+.toast svg{flex:0 0 auto;margin-top:1px}
+.toast.is-success{border-color:rgba(52,211,153,.42);color:#c7f8e5}
+.toast.is-success svg{color:var(--success)}
+.toast.is-error{border-color:rgba(248,113,113,.42);color:#ffd0d0}
+.toast.is-error svg{color:var(--danger)}
+.toast.is-out{animation:toastOut .22s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.98)}}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:grid;
+  place-items:center;
+  padding:16px;
+  background:rgba(3,6,12,.76);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  animation:fade .2s var(--ease);
+}
+.modal{
+  width:100%;
+  max-width:420px;
+  max-height:90dvh;
+  overflow-y:auto;
+  padding:26px;
+  border-radius:20px;
+  background:linear-gradient(180deg,var(--surface),var(--bg-2));
+  border:1px solid var(--border-strong);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95);
+  animation:modalIn .3s var(--ease);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+
+.modal-ico{
+  display:grid;
+  place-items:center;
+  width:52px;height:52px;
+  margin:0 auto 16px;
+  border-radius:16px;
+  background:var(--success-soft);
+  border:1px solid rgba(52,211,153,.30);
+  color:var(--success);
+}
+.modal h3{
+  margin:0 0 8px;
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:-.022em;
+  text-align:center;
+}
+.modal-sub{
+  margin:0 0 20px;
+  font-size:13.5px;
+  color:var(--text-2);
+  text-align:center;
+  line-height:1.55;
+}
+
+.code-box{
+  padding:18px;
+  margin-bottom:18px;
+  border-radius:14px;
+  text-align:center;
+  background:rgba(240,180,41,.07);
+  border:1.5px dashed rgba(240,180,41,.45);
+}
+.code-box-label{
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(240,180,41,.75);
+  margin-bottom:9px;
+}
+.code-box-value{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:16px;
+  letter-spacing:.10em;
+  color:var(--gold);
+  user-select:all;
+  word-break:break-all;
+  margin-bottom:10px;
+}
+.code-box-amount{
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.03em;
+  color:var(--text);
+}
+.code-box-amount small{font-size:12px;font-weight:500;color:var(--muted)}
+
+.modal-quote{
+  margin:0 0 18px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  font-size:13px;
+  font-style:italic;
+  color:var(--text-2);
+  text-align:center;
+}
+
+.modal-actions{display:flex;gap:10px;margin-bottom:10px}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:400px){
+  .card{padding:18px}
+  .tab{padding:10px 12px;font-size:13px}
+}
+
+@media (min-width:640px){
+  .app{padding:0 24px 64px}
+  .topbar{margin:0 -24px 18px;padding:14px 24px}
+  .card{padding:26px}
+  .card-head h2{font-size:19px}
+  .amount-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tab{font-size:14px}
+}
+
+@media (max-width:480px){
+  .topbar-link{font-size:12px}
+}
+
+/* ============================================================
+   ACCESIBILIDAD / MOVIMIENTO
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <h1 class="brand-text">Tarjetas regalo</h1>
+    <a class="topbar-link" href="https://fluytapp.github.io/" target="_blank" rel="noopener noreferrer">Abrir Fluyt</a>
+  </header>
+
+  <section class="card auth-panel" id="authPanel" aria-labelledby="authTitle">
+    <p class="auth-loading" id="authLoading" role="status">Comprobando sesión…</p>
+    <form id="loginForm" hidden>
+      <div class="card-head">
+        <h2 id="authTitle">Iniciar sesión</h2>
+      </div>
+      <div class="field">
+        <label class="field-label" for="loginEmail">Correo electrónico</label>
+        <input class="input" id="loginEmail" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="loginPassword">Contraseña</label>
+        <input class="input" id="loginPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="auth-error" id="loginError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary" id="btnLogin">Iniciar sesión</button>
+    </form>
+  </section>
+
+  <div id="accountApp" hidden>
+  <nav class="tabs" role="tablist" aria-label="Secciones de tarjetas regalo">
+    <button class="tab" role="tab" id="tab-redeem" aria-selected="true" aria-controls="panel-redeem" data-tab="redeem">Canjear</button>
+    <button class="tab" role="tab" id="tab-buy" aria-selected="false" aria-controls="panel-buy" data-tab="buy" tabindex="-1">Comprar</button>
+    <button class="tab" role="tab" id="tab-cards" aria-selected="false" aria-controls="panel-cards" data-tab="cards" tabindex="-1">Mis tarjetas</button>
+    <button class="tab" role="tab" id="tab-terms" aria-selected="false" aria-controls="panel-terms" data-tab="terms" tabindex="-1">Términos</button>
+  </nav>
+
+  <main>
+
+    <!-- ================= PANEL: CANJEAR ================= -->
+    <section class="panel is-active" id="panel-redeem" role="tabpanel" aria-labelledby="tab-redeem">
+      <div class="card">
+        <div class="card-head">
+          <h2>Canjear una tarjeta</h2>
+        </div>
+
+        <form id="redeemForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="redeemCode">Código de la tarjeta</label>
+            <input id="redeemCode" class="input code-input" type="text" placeholder="FLUYT-XXXXXX-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnRedeem">
+            Canjear tarjeta
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: COMPRAR ================= -->
+    <section class="panel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy">
+      <div class="card">
+        <div class="card-head">
+          <h2>Comprar una tarjeta regalo</h2>
+        </div>
+
+        <div class="balance-line">
+          <span>Saldo disponible</span>
+          <strong id="availableGems">— gemas</strong>
+        </div>
+
+        <div class="amount-grid" id="amountGrid">
+          <button type="button" class="amount" data-gems="50" aria-pressed="false">
+            <span class="amt">50</span>
+            <span class="lbl">gemas</span>
+          </button>
+          <button type="button" class="amount" data-gems="100" aria-pressed="false">
+            <span class="amt">100</span>
+            <span class="lbl">gemas</span>
+          </button>
+          <button type="button" class="amount" data-gems="250" aria-pressed="false">
+            <span class="amt">250</span>
+            <span class="lbl">gemas</span>
+          </button>
+          <button type="button" class="amount" data-gems="500" aria-pressed="false">
+            <span class="amt">500</span>
+            <span class="lbl">gemas</span>
+          </button>
+        </div>
+
+        <div class="buy-details" id="buyDetails" hidden>
+          <div class="summary">
+            <span class="summary-label">Importe de la tarjeta</span>
+            <span class="summary-value" id="selectedAmount">0 gemas</span>
+          </div>
+
+          <div class="alert alert-error" id="insufficientHint" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            <span>No tienes saldo suficiente para este importe.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="giftFor">Para <span style="color:var(--muted)">(opcional)</span></label>
+            <input class="input" id="giftFor" type="text" maxlength="40" placeholder="Nombre del destinatario" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="giftMessage">Mensaje <span style="color:var(--muted)">(opcional)</span></label>
+            <textarea class="input" id="giftMessage" rows="3" maxlength="140" placeholder="Ej.: ¡Felicidades! Disfruta de tus gemas."></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btnCancelBuy">Cancelar</button>
+            <button type="button" class="btn btn-gold" id="btnConfirmBuy">Confirmar compra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: MIS TARJETAS ================= -->
+    <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="card">
+        <div class="card-head card-head--row">
+          <div>
+            <h2>Mis tarjetas</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh" aria-label="Actualizar listado">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Actualizar
+          </button>
+        </div>
+
+        <div class="segmented" id="cardsFilter" role="group" aria-label="Filtrar tarjetas">
+          <button type="button" class="seg is-active" data-filter="all">Todas</button>
+          <button type="button" class="seg" data-filter="active">Activas</button>
+          <button type="button" class="seg" data-filter="redeemed">Canjeadas</button>
+        </div>
+
+        <div class="cards-list" id="cardsList" aria-live="polite">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: TÉRMINOS ================= -->
+    <section class="panel" id="panel-terms" role="tabpanel" aria-labelledby="tab-terms">
+      <div class="card">
+        <div class="card-head">
+          <h2>Términos y condiciones</h2>
+        </div>
+
+        <div class="doc">
+          <section>
+            <h3>1. General</h3>
+            <p>Las Tarjetas Regalo Fluyt son un servicio para transferir gemas virtuales entre usuarios. Al comprar, recibir o canjear una Tarjeta, aceptas estos términos en su totalidad.</p>
+          </section>
+
+          <section>
+            <h3>2. Compra de tarjetas</h3>
+            <ul>
+              <li>El coste de cada Tarjeta equivale al saldo que otorga (una tarjeta de 100 gemas cuesta 100 gemas).</li>
+              <li>Las gemas se deducen de forma inmediata e irreversible al confirmar la compra.</li>
+              <li>No existen reembolsos una vez emitida la Tarjeta.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>3. Canje de tarjetas</h3>
+            <ul>
+              <li>Cada código es de un solo uso.</li>
+              <li>Debes haber iniciado sesión para canjear.</li>
+              <li>Las gemas se abonan inmediatamente en tu cuenta.</li>
+              <li>No es posible canjear tarjetas creadas por uno mismo.</li>
+              <li>Los códigos perdidos o robados no pueden reemplazarse.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>4. Validez</h3>
+            <ul>
+              <li>Las Tarjetas no caducan.</li>
+              <li>Fluyt puede desactivar Tarjetas ante indicios de fraude.</li>
+              <li>Tarjetas inactivas durante más de 24 meses podrán ser desactivadas.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>5. Uso permitido</h3>
+            <ul>
+              <li>Regalar a amigos y familiares.</li>
+              <li>Premios en eventos y concursos autorizados.</li>
+              <li>Queda prohibida la reventa comercial.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>6. Limitación de responsabilidad</h3>
+            <p>Fluyt no se responsabiliza de tarjetas canjeadas por terceros no autorizados, de la pérdida o robo de códigos, ni de problemas técnicos ajenos a la plataforma.</p>
+          </section>
+
+          <section>
+            <h3>7. Modificaciones</h3>
+            <p>Fluyt puede modificar estos términos en cualquier momento. Los cambios se notificarán en la aplicación y el uso continuado implica su aceptación.</p>
+          </section>
+
+          <div class="doc-danger">
+            <h3>Actividades prohibidas</h3>
+            <ul>
+              <li>Vender tarjetas por dinero real.</li>
+              <li>Utilizar cuentas múltiples para abusar del sistema.</li>
+              <li>Publicar códigos en canales públicos.</li>
+              <li>Cualquier actividad fraudulenta o automatizada.</li>
+            </ul>
+          </div>
+
+          <div class="doc-footer">Última actualización: 12 de enero de 2025</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div>
+</div>
+
+<!-- Región de notificaciones -->
+<div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============================================================
+     SCRIPT
+     ============================================================ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+/* ------------------------------------------------------------
+   FIREBASE
+   ------------------------------------------------------------ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAxUa8Gi6ewX6JzmhpxBWcmxx6N-BlfPD8",
+  authDomain: "fluyt-c5c3b.firebaseapp.com",
+  databaseURL: "https://fluyt-c5c3b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "fluyt-c5c3b",
+  storageBucket: "fluyt-c5c3b.firebasestorage.app",
+  messagingSenderId: "1032793906985",
+  appId: "1:1032793906985:web:13f17a820cbd14d1ed2138"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+const COL_USERS = 'v2_users';
+const COL_CARDS = 'v2_gift_cards';
+
+/* ------------------------------------------------------------
+   ESTADO
+   ------------------------------------------------------------ */
+const state = {
+  user: null,
+  profile: null,
+  selectedGems: null,
+  filter: 'all',
+  cards: [],
+  cardsLoading: false,
+  cardsLoaded: false,
+  cardsLoadToken: 0
+};
+
+/* ------------------------------------------------------------
+   UTILIDADES
+   ------------------------------------------------------------ */
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const nf = new Intl.NumberFormat('es-ES');
+
+class AppError extends Error {}
+
+const ICONS = {
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>',
+  copy:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  share: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>',
+  gift:  '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 8S10.2 3.5 7.8 3.5A2.3 2.3 0 0 0 7.8 8Z"/><path d="M12 8s1.8-4.5 4.2-4.5A2.3 2.3 0 0 1 16.2 8Z"/></svg>',
+  inbox: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg>',
+  error: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>'
+};
+
+function escapeHtml(value = '') {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function fmtDate(ts) {
+  try {
+    const d = ts?.toDate ? ts.toDate() : (ts ? new Date(ts) : null);
+    if (!d || Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch { return '—'; }
+}
+
+/* Normaliza cualquier entrada al formato FLUYT-XXXXXX-XXXXXX */
+function normalizeCode(raw) {
+  let s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (s.startsWith('FLUYT')) s = s.slice(5);
+  if (s.length !== 12) return null;
+  return `FLUYT-${s.slice(0, 6)}-${s.slice(6)}`;
+}
+
+/* Código criptográficamente aleatorio (sin caracteres ambiguos) */
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function generateCode() {
+  const block = () => {
+    const bytes = crypto.getRandomValues(new Uint8Array(6));
+    return Array.from(bytes, b => ALPHABET[b % ALPHABET.length]).join('');
+  };
+  return `FLUYT-${block()}-${block()}`;
+}
+
+/* ------------------------------------------------------------
+   TOASTS
+   ------------------------------------------------------------ */
+function toast(message, type = 'info', timeout = 4800) {
+  const region = $('#toastRegion');
+  const el = document.createElement('div');
+  el.className = `toast is-${type}`;
+  el.innerHTML = `${type === 'success' ? ICONS.check : type === 'error' ? ICONS.alert : ''}<span>${escapeHtml(message)}</span>`;
+  region.appendChild(el);
+
+  const remove = () => {
+    el.classList.add('is-out');
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  };
+  setTimeout(remove, timeout);
+}
+
+/* ------------------------------------------------------------
+   ESTADOS DE CARGA EN BOTONES
+   ------------------------------------------------------------ */
+function setLoading(btn, loading, label = 'Procesando…') {
+  if (loading) {
+    if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span><span>${escapeHtml(label)}</span>`;
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.originalHtml) {
+      btn.innerHTML = btn.dataset.originalHtml;
+      delete btn.dataset.originalHtml;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   MODAL GENÉRICO
+   ------------------------------------------------------------ */
+let activeOverlay = null;
+let escHandler = null;
+
+function openModal(html) {
+  closeModal();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay';
+  overlay.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(overlay);
+  document.body.classList.add('no-scroll');
+
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  escHandler = e => { if (e.key === 'Escape') closeModal(); };
+  document.addEventListener('keydown', escHandler);
+
+  activeOverlay = overlay;
+
+  // Foco al primer botón para accesibilidad
+  const firstBtn = overlay.querySelector('button');
+  if (firstBtn) setTimeout(() => firstBtn.focus(), 50);
+
+  return overlay;
+}
+
+function closeModal() {
+  if (escHandler) { document.removeEventListener('keydown', escHandler); escHandler = null; }
+  if (activeOverlay) { activeOverlay.remove(); activeOverlay = null; }
+  document.body.classList.remove('no-scroll');
+}
+
+/* ------------------------------------------------------------
+   PESTAÑAS
+   ------------------------------------------------------------ */
+function initTabs() {
+  const tabs = $$('.tab');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+    tab.addEventListener('keydown', e => {
+      const idx = tabs.indexOf(tab);
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      if (e.key === 'ArrowLeft')  next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); next.focus(); activateTab(next.dataset.tab); }
+    });
+  });
+}
+
+function activateTab(name) {
+  $$('.tab').forEach(t => {
+    const on = t.dataset.tab === name;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  $$('.panel').forEach(p => p.classList.toggle('is-active', p.id === `panel-${name}`));
+
+  if (name === 'cards' && !state.cardsLoaded) loadCards();
+}
+
+/* ------------------------------------------------------------
+   PERFIL / SALDO
+   ------------------------------------------------------------ */
+async function loadProfile() {
+  if (!state.user) return;
+  const userId = state.user.uid;
+
+  try {
+    const snap = await getDoc(doc(db, COL_USERS, userId));
+    if (state.user?.uid !== userId) return;
+    state.profile = snap.exists() ? snap.data() : {};
+  } catch (err) {
+    if (state.user?.uid !== userId) return;
+    console.error('Error cargando perfil:', err);
+    toast('No se pudo cargar tu saldo', 'error');
+    state.profile = state.profile || {};
+  }
+
+  if (state.user?.uid !== userId) return;
+  renderBalance();
+  renderBuyState();
+}
+
+function renderBalance() {
+  const gems = Number(state.profile?.gems) || 0;
+  $('#availableGems').textContent = `${nf.format(gems)} gemas`;
+}
+
+/* ------------------------------------------------------------
+   CANJEAR
+   ------------------------------------------------------------ */
+function initRedeem() {
+  const form  = $('#redeemForm');
+  const input = $('#redeemCode');
+
+  input.addEventListener('input', () => {
+    const pos = input.selectionStart;
+    input.value = input.value.toUpperCase();
+    input.setSelectionRange(pos, pos);
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    redeem();
+  });
+}
+
+async function redeem() {
+  if (!state.user) {
+    toast('Inicia sesión en Fluyt antes de canjear una tarjeta.', 'error');
+    return;
+  }
+
+  const input = $('#redeemCode');
+  const code  = normalizeCode(input.value);
+
+  if (!code) {
+    toast('El código no tiene el formato correcto (FLUYT-XXXXXX-XXXXXX)', 'error');
+    input.focus();
+    return;
+  }
+
+  const btn = $('#btnRedeem');
+  setLoading(btn, true, 'Canjeando…');
+
+  try {
+    const cardRef = doc(db, COL_CARDS, code);
+    const userRef = doc(db, COL_USERS, state.user.uid);
+
+    const gems = await runTransaction(db, async tx => {
+      const cardSnap = await tx.get(cardRef);
+      if (!cardSnap.exists()) throw new AppError('No existe ninguna tarjeta con ese código.');
+
+      const card = cardSnap.data();
+      if (card.redeemedBy) throw new AppError('Esta tarjeta ya ha sido canjeada.');
+      if (card.isActive === false) throw new AppError('Esta tarjeta está desactivada.');
+      if (card.createdBy === state.user.uid) throw new AppError('No puedes canjear una tarjeta creada por ti.');
+
+      const userSnap = await tx.get(userRef);
+      if (!userSnap.exists()) throw new AppError('No se encontró tu perfil de usuario.');
+
+      const amount = Number(card.gems) || 0;
+      if (amount <= 0) throw new AppError('La tarjeta no contiene gemas.');
+
+      tx.update(userRef, { gems: (Number(userSnap.data().gems) || 0) + amount });
+      tx.update(cardRef, {
+        isActive: false,
+        redeemedBy: state.user.uid,
+        redeemedAt: serverTimestamp(),
+        redeemedEmail: state.user.email || null
+      });
+
+      return amount;
+    });
+
+    input.value = '';
+    toast(`Tarjeta canjeada · +${nf.format(gems)} gemas`, 'success');
+
+    await loadProfile();
+    if (state.cardsLoaded) loadCards(true);
+
+  } catch (err) {
+    console.error('Error al canjear:', err);
+    toast(
+      err instanceof AppError ? err.message : 'No se pudo canjear la tarjeta. Inténtalo de nuevo.',
+      'error'
+    );
+  } finally {
+    setLoading(btn, false);
+  }
+}
+
+/* ------------------------------------------------------------
+   COMPRAR
+   ------------------------------------------------------------ */
+function initBuy() {
+  $$('.amount').forEach(el => {
+    el.addEventListener('click', () => selectAmount(Number(el.dataset.gems), el));
+  });
+
+  $('#btnCancelBuy').addEventListener('click', resetBuy);
+  $('#btnConfirmBuy').addEventListener('click', purchase);
+}
+
+function selectAmount(gems, el) {
+  state.selectedGems = gems;
+
+  $$('.amount').forEach(a => {
+    a.setAttribute('aria-pressed', String(a === el));
+  });
+
+  $('#selectedAmount').textContent = `${nf.format(gems)} gemas`;
+  $('#buyDetails').hidden = false;
+
+  renderBuyState();
+
+  // En móvil, acercamos el formulario a la vista
+  if (window.matchMedia('(max-width: 640px)').matches) {
+    $('#buyDetails').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function renderBuyState() {
+  const gems    = state.selectedGems;
+  const balance = Number(state.profile?.gems) || 0;
+  const enough  = !gems || balance >= gems;
+
+  const hint = $('#insufficientHint');
+  const btn  = $('#btnConfirmBuy');
+
+  if (hint) hint.hidden = enough;
+  if (btn)  btn.disabled = !enough;
+}
+
+function resetBuy() {
+  state.selectedGems = null;
+  $$('.amount').forEach(a => a.setAttribute('aria-pressed', 'false'));
+  $('#buyDetails').hidden = true;
+  $('#giftFor').value = '';
+  $('#giftMessage').value = '';
+  renderBuyState();
+}
+
+async function purchase() {
+  if (!state.user) {
+    toast('Inicia sesión en Fluyt antes de crear una tarjeta.', 'error');
+    return;
+  }
+  if (!state.selectedGems) return;
+
+  const gems    = state.selectedGems;
+  const balance = Number(state.profile?.gems) || 0;
+
+  if (balance < gems) {
+    toast('Saldo insuficiente para este importe.', 'error');
+    return;
+  }
+
+  const giftFor = $('#giftFor').value.trim().slice(0, 40);
+  const message = $('#giftMessage').value.trim().slice(0, 140);
+
+  const btn = $('#btnConfirmBuy');
+  setLoading(btn, true, 'Procesando…');
+
+  try {
+    const code = await createGiftCard(gems, giftFor, message);
+
+    resetBuy();
+    await loadProfile();
+    if (state.cardsLoaded) loadCards(true);
+
+    openSuccessModal({ code, gems, giftFor, message });
+
+  } catch (err) {
+    console.error('Error en la compra:', err);
+    toast(
+      err instanceof AppError ? err.message : 'No se pudo completar la compra. Inténtalo de nuevo.',
+      'error'
+    );
+  } finally {
+    setLoading(btn, false);
+    renderBuyState();
+  }
+}
+
+async function createGiftCard(gems, giftFor, message) {
+  const MAX_ATTEMPTS = 5;
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const code = generateCode();
+
+    try {
+      await runTransaction(db, async tx => {
+        const userRef = doc(db, COL_USERS, state.user.uid);
+        const cardRef = doc(db, COL_CARDS, code);
+
+        const userSnap = await tx.get(userRef);
+        const cardSnap = await tx.get(cardRef);
+
+        if (cardSnap.exists()) throw new AppError('__COLLISION__');
+        if (!userSnap.exists()) throw new AppError('No se encontró tu perfil de usuario.');
+
+        const currentBalance = Number(userSnap.data().gems) || 0;
+        if (currentBalance < gems) throw new AppError('Saldo insuficiente.');
+
+        tx.update(userRef, { gems: currentBalance - gems });
+        tx.set(cardRef, {
+          code,
+          gems,
+          isActive: true,
+          createdBy: state.user.uid,
+          createdEmail: state.user.email || null,
+          giftFor: giftFor || null,
+          message: message || null,
+          createdAt: serverTimestamp(),
+          redeemedBy: null,
+          redeemedAt: null,
+          redeemedEmail: null
+        });
+      });
+
+      return code;
+
+    } catch (err) {
+      if (err instanceof AppError && err.message === '__COLLISION__') continue;
+      throw err;
+    }
+  }
+
+  throw new AppError('No se pudo generar un código único. Inténtalo de nuevo.');
+}
+
+/* ---------- Modal de éxito ---------- */
+function openSuccessModal({ code, gems, giftFor, message }) {
+  const html = `
+    <div class="modal-ico">${ICONS.gift}</div>
+    <h3>Tarjeta creada</h3>
+    <p class="modal-sub">
+      Comparte el código con ${giftFor ? escapeHtml(giftFor) : 'el destinatario'} para que reciba las gemas.
+    </p>
+
+    <div class="code-box">
+      <div class="code-box-label">Código</div>
+      <div class="code-box-value">${code}</div>
+      <div class="code-box-amount">${nf.format(gems)} <small>gemas</small></div>
+    </div>
+
+    ${message ? `<p class="modal-quote">“${escapeHtml(message)}”</p>` : ''}
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-act="copy">${ICONS.copy} Copiar</button>
+      <button type="button" class="btn btn-primary" data-act="share">${ICONS.share} Compartir</button>
+    </div>
+    <button type="button" class="btn btn-ghost" data-act="close">Hecho</button>
+  `;
+
+  const overlay = openModal(html);
+
+  overlay.querySelector('[data-act="copy"]').addEventListener('click', () => copyText(code));
+  overlay.querySelector('[data-act="share"]').addEventListener('click', () => shareCard(code, gems, giftFor, message));
+  overlay.querySelector('[data-act="close"]').addEventListener('click', closeModal);
+}
+
+/* ------------------------------------------------------------
+   PORTAPAPELES / COMPARTIR
+   ------------------------------------------------------------ */
+async function copyText(text, successMessage = 'Código copiado al portapapeles') {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(successMessage, 'success');
+  } catch {
+    toast('No se pudo copiar. Selecciona el código manualmente.', 'error');
+  }
+}
+
+async function shareCard(code, gems, giftFor, message) {
+  const parts = [
+    `Te regalo ${nf.format(gems)} gemas en Fluyt.`,
+    `Código: ${code}`,
+    giftFor ? `Para: ${giftFor}` : null,
+    message ? `Mensaje: "${message}"` : null,
+    'Canjéalo en https://fluytapp.github.io/gift/'
+  ].filter(Boolean);
+
+  const text = parts.join('\n');
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Tarjeta regalo Fluyt', text });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  copyText(text, 'Texto copiado para compartir');
+}
+
+/* ------------------------------------------------------------
+   MIS TARJETAS
+   ------------------------------------------------------------ */
+function initCards() {
+  $$('#cardsFilter .seg').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.filter;
+      $$('#cardsFilter .seg').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderCards();
+    });
+  });
+
+  $('#btnRefresh').addEventListener('click', () => loadCards(true));
+
+  // Delegación para acciones de las tarjetas
+  $('#cardsList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+
+    const card = state.cards.find(c => c.id === btn.dataset.code);
+    if (!card) return;
+
+    if (btn.dataset.action === 'copy') copyText(card.code);
+    if (btn.dataset.action === 'share') shareCard(card.code, card.gems || 0, card.giftFor, card.message);
+  });
+}
+
+async function loadCards(force = false) {
+  if (!state.user) return;
+  if (state.cardsLoading) return;
+  if (state.cardsLoaded && !force) { renderCards(); return; }
+
+  const userId = state.user.uid;
+  const loadToken = ++state.cardsLoadToken;
+  state.cardsLoading = true;
+
+  const list = $('#cardsList');
+  list.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+
+  try {
+    const cardsRef = collection(db, COL_CARDS);
+
+    const [createdSnap, receivedSnap] = await Promise.all([
+      getDocs(query(cardsRef, where('createdBy', '==', userId))),
+      getDocs(query(cardsRef, where('redeemedBy', '==', userId)))
+    ]);
+    if (state.user?.uid !== userId || state.cardsLoadToken !== loadToken) return;
+
+    const map = new Map();
+
+    createdSnap.forEach(d => {
+      map.set(d.id, { id: d.id, ...d.data(), _role: 'created' });
+    });
+
+    receivedSnap.forEach(d => {
+      if (!map.has(d.id)) map.set(d.id, { id: d.id, ...d.data(), _role: 'received' });
+    });
+
+    state.cards = Array.from(map.values()).sort((a, b) => {
+      const da = a.createdAt?.toDate?.() ?? new Date(0);
+      const db_ = b.createdAt?.toDate?.() ?? new Date(0);
+      return db_ - da;
+    });
+
+    state.cardsLoaded = true;
+    renderCards();
+
+  } catch (err) {
+    if (state.user?.uid !== userId || state.cardsLoadToken !== loadToken) return;
+    console.error('Error cargando tarjetas:', err);
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="ico" style="color:var(--danger);background:var(--danger-soft);border-color:rgba(248,113,113,.25)">${ICONS.error}</div>
+        <h4>No se pudieron cargar tus tarjetas</h4>
+        <p>Revisa tu conexión e inténtalo de nuevo.</p>
+      </div>`;
+    toast('No se pudieron cargar las tarjetas', 'error');
+  } finally {
+    if (state.cardsLoadToken === loadToken) state.cardsLoading = false;
+  }
+}
+
+function renderCards() {
+  const list = $('#cardsList');
+  const filter = state.filter;
+
+  const filtered = state.cards.filter(c => {
+    const isRedeemed = !!c.redeemedBy;
+    if (filter === 'active')   return !isRedeemed;
+    if (filter === 'redeemed') return isRedeemed;
+    return true;
+  });
+
+  if (!filtered.length) {
+    const msg = filter === 'active'
+      ? 'No tienes tarjetas activas.'
+      : filter === 'redeemed'
+        ? 'Todavía no has canjeado ninguna tarjeta.'
+        : 'Aún no tienes tarjetas. Crea una desde la pestaña Comprar.';
+
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="ico">${ICONS.inbox}</div>
+        <h4>Sin resultados</h4>
+        <p>${escapeHtml(msg)}</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(card => {
+    const isRedeemed = !!card.redeemedBy;
+    const isReceived = card._role === 'received';
+
+    const badge = isReceived
+      ? '<span class="badge badge-received">Recibida</span>'
+      : isRedeemed
+        ? '<span class="badge badge-redeemed">Canjeada</span>'
+        : '<span class="badge badge-active">Activa</span>';
+
+    const meta = isRedeemed
+      ? `Canjeada el <strong>${fmtDate(card.redeemedAt)}</strong>${isReceived ? '' : ` · ${escapeHtml(card.redeemedEmail || 'otro usuario')}`}`
+      : `Creada el <strong>${fmtDate(card.createdAt)}</strong>`;
+
+    const actions = (!isRedeemed && !isReceived)
+      ? `<div class="gc-actions">
+           <button type="button" class="btn btn-ghost btn-sm" data-action="copy" data-code="${escapeHtml(card.code)}">${ICONS.copy} Copiar</button>
+           <button type="button" class="btn btn-ghost btn-sm" data-action="share" data-code="${escapeHtml(card.code)}">${ICONS.share} Compartir</button>
+         </div>`
+      : '';
+
+    return `
+      <article class="gift-card ${isRedeemed ? 'is-redeemed' : ''} ${isReceived ? 'is-received' : ''}">
+        <div class="gc-top">
+          <span class="gc-code">${escapeHtml(card.code)}</span>
+          ${badge}
+        </div>
+
+        <div class="gc-amount">${nf.format(Number(card.gems) || 0)} <small>gemas</small></div>
+
+        ${card.giftFor ? `<div class="gc-meta">Para: <strong>${escapeHtml(card.giftFor)}</strong></div>` : ''}
+        <div class="gc-meta">${meta}</div>
+
+        ${card.message ? `<div class="gc-note">“${escapeHtml(card.message)}”</div>` : ''}
+
+        ${actions}
+      </article>
+    `;
+  }).join('');
+}
+
+/* ------------------------------------------------------------
+   AUTENTICACIÓN
+   ------------------------------------------------------------ */
+function initAuth() {
+  $('#loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const button = $('#btnLogin');
+    const errorEl = $('#loginError');
+    const email = $('#loginEmail').value.trim();
+    const password = $('#loginPassword').value;
+    errorEl.hidden = true;
+    setLoading(button, true, 'Iniciando sesión…');
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      form.reset();
+    } catch (err) {
+      const messages = {
+        'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+        'auth/wrong-password': 'Correo o contraseña incorrectos.',
+        'auth/user-not-found': 'Correo o contraseña incorrectos.',
+        'auth/invalid-email': 'Introduce un correo electrónico válido.',
+        'auth/user-disabled': 'Esta cuenta está desactivada.',
+        'auth/too-many-requests': 'Demasiados intentos. Prueba de nuevo más tarde.',
+        'auth/network-request-failed': 'No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.',
+        'auth/operation-not-allowed': 'El inicio de sesión por correo y contraseña no está habilitado.'
+      };
+
+      errorEl.textContent = messages[err?.code] || 'No se pudo iniciar sesión. Inténtalo de nuevo.';
+      errorEl.hidden = false;
+      if (!messages[err?.code]) console.error('Error iniciando sesión:', err);
+    } finally {
+      setLoading(button, false);
+    }
+  });
+}
+
+function clearAccountData() {
+  state.profile = null;
+  state.selectedGems = null;
+  state.cards = [];
+  state.cardsLoaded = false;
+  state.cardsLoading = false;
+  state.cardsLoadToken++;
+  state.filter = 'all';
+  $('#redeemCode').value = '';
+  $('#cardsList').replaceChildren();
+  $$('#cardsFilter .seg').forEach((button, index) => {
+    button.classList.toggle('is-active', index === 0);
+  });
+  resetBuy();
+  activateTab('redeem');
+}
+
+function handleAuth(user) {
+  if (!user) {
+    state.user = null;
+    clearAccountData();
+    $('#authPanel').hidden = false;
+    $('#authLoading').hidden = true;
+    $('#loginForm').hidden = false;
+    $('#loginPassword').value = '';
+    $('#loginError').hidden = true;
+    $('#accountApp').hidden = true;
+    return;
+  }
+
+  if (state.user?.uid !== user.uid) clearAccountData();
+
+  state.user = user;
+  $('#authPanel').hidden = true;
+  $('#accountApp').hidden = false;
+  loadProfile();
+}
+
+/* ------------------------------------------------------------
+   ARRANQUE
+   ------------------------------------------------------------ */
+document.addEventListener('DOMContentLoaded', () => {
+  initAuth();
+  initTabs();
+  initRedeem();
+  initBuy();
+  initCards();
+  renderBuyState();
+
+  onAuthStateChanged(auth, handleAuth, err => {
+    handleAuth(null);
+    $('#authLoading').hidden = true;
+    $('#loginError').textContent = 'No se pudo comprobar la sesión. Puedes intentar iniciar sesión.';
+    $('#loginError').hidden = false;
+    console.error('Error comprobando la sesión:', err);
+  });
+});
+</script>
+</body>
+</html>
