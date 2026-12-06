@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de privacidad de Fluyt | Datos y derechos</title>
+    <meta name="description" content="Lee la política de privacidad de Fluyt: datos que se tratan, chats y cifrado, Gemini, proveedores, conservación y cómo ejercer tus derechos." />
+    <meta name="author" content="aXolotl Team" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://fluytapp.github.io/privacy/" />
+    <link rel="alternate" hreflang="es" href="https://fluytapp.github.io/privacy/" />
+    <link rel="alternate" hreflang="x-default" href="https://fluytapp.github.io/privacy/" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fluyt" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Política de privacidad de Fluyt" />
+    <meta property="og:description" content="Información sobre los datos personales, el cifrado, Niggi y tus derechos de privacidad en Fluyt." />
+    <meta property="og:url" content="https://fluytapp.github.io/privacy/" />
+    <meta property="og:image" content="https://fluytapp.github.io/assets/img/fluyt.png" />
+    <meta property="og:image:alt" content="Fluyt" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Política de privacidad de Fluyt" />
+    <meta name="twitter:description" content="Conoce cómo Fluyt trata tus datos y cómo ejercer tus derechos." />
+    <meta name="twitter:image" content="https://fluytapp.github.io/assets/img/fluyt.png" />
+    <link rel="icon" href="/assets/img/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://fluytapp.github.io/#website",
+          "url": "https://fluytapp.github.io/",
+          "name": "Fluyt",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://fluytapp.github.io/privacy/#webpage",
+          "url": "https://fluytapp.github.io/privacy/",
+          "name": "Política de privacidad de Fluyt",
+          "description": "Información sobre los datos personales, el cifrado, Niggi y tus derechos de privacidad en Fluyt.",
+          "isPartOf": { "@id": "https://fluytapp.github.io/#website" },
+          "inLanguage": "es",
+          "breadcrumb": { "@id": "https://fluytapp.github.io/privacy/#breadcrumb" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://fluytapp.github.io/privacy/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Fluyt", "item": "https://fluytapp.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Política de privacidad", "item": "https://fluytapp.github.io/privacy/" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #000000; color: #ffffff; line-height: 1.6; padding: 20px;
+        }
+        .container {
+            max-width: 800px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px; padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header { text-align: center; margin-bottom: 40px; }
+        .logo { font-size: 36px; color: #4285f4; margin-bottom: 10px; }
+        h1 { color: #4285f4; margin-bottom: 30px; font-size: 32px; }
+        h2 { color: #64b5f6; margin: 30px 0 15px; font-size: 24px; }
+        h3 { color: #90caf9; margin: 20px 0 10px; font-size: 18px; }
+        p { margin-bottom: 15px; color: #e3f2fd; }
+        ul, ol { margin: 15px 0 15px 30px; color: #e3f2fd; }
+        li { margin-bottom: 8px; }
+        .highlight {
+            background: rgba(66, 133, 244, 0.1); padding: 15px;
+            border-radius: 8px; margin: 20px 0;
+            border-left: 4px solid #4285f4;
+        }
+        .highlight.warning {
+            background: rgba(255, 152, 0, 0.1);
+            border-left-color: #ff9800;
+        }
+        .highlight.danger {
+            background: rgba(244, 67, 54, 0.1);
+            border-left-color: #f44336;
+        }
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 20px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px; overflow: hidden;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 15px; text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            vertical-align: top;
+        }
+        .data-table th {
+            background: rgba(66, 133, 244, 0.2);
+            color: #64b5f6; font-weight: 600;
+        }
+        .data-table tr:hover { background: rgba(255, 255, 255, 0.05); }
+        .back-button {
+            display: inline-block; margin-top: 30px;
+            padding: 12px 24px; background: #4285f4; color: white;
+            text-decoration: none; border-radius: 8px; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-button:hover { background: #4d8df6; transform: translateY(-2px); }
+        .last-updated {
+            margin-top: 40px; padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #78909c; font-size: 14px; text-align: center;
+        }
+        a { color: #64b5f6; }
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 6px; border-radius: 4px; font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            .data-table { display: block; overflow-x: auto; }
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Política de Privacidad</h1>
+            <p>Última actualización: 5 de diciembre de 2026</p>
+        </div>
+
+        <div class="highlight">
+            <p><strong>RESUMEN:</strong> Esta política explica qué datos trata Fluyt para prestar el servicio, qué proveedores intervienen y cómo ejercer tus derechos. El cifrado de extremo a extremo se limita al texto de chats privados y no cubre grupos, archivos ni conversaciones con Niggi.</p>
+        </div>
+
+        <h2>1. Responsable del Tratamiento</h2>
+        <p>El responsable del tratamiento de tus datos personales es:</p>
+        <ul>
+            <li><strong>aXolotl Team</strong> (equipo desarrollador de Fluyt)</li>
+            <li>Email de contacto: <strong>axolotlteamapp@gmail.com</strong></li>
+            <li>Portal de Fluyt: <a href="https://fluytapp.github.io/">fluytapp.github.io</a></li>
+        </ul>
+        <p>Para consultas o solicitudes relacionadas con datos personales, escribe al correo indicado.</p>
+
+        <h2>2. Información que Recopilamos</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Datos concretos</th>
+                    <th>Dónde se almacena</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cuenta</strong></td>
+                    <td>Correo electrónico, contraseña (hash gestionado por Firebase Auth), UID interno, fechas de creación y último acceso.</td>
+                    <td>Firebase Authentication, Firestore<code>v2_users</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Perfil público</strong></td>
+                    <td>Nombre visible, biografía, foto, redes sociales (Instagram, TikTok, X, LinkedIn), teléfono, saldo de gemas.</td>
+                    <td>Firestore <code>v2_users</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Clave pública E2EE</strong></td>
+                    <td>JWK público ECDH P-256.</td>
+                    <td>Firestore <code>v2_users.publicKey</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Clave privada E2EE</strong></td>
+                    <td>JWK privado ECDH P-256.</td>
+                    <td><strong>Solo en tu dispositivo</strong> (localStorage). No se transmite ni se almacena en servidores.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mensajes cifrados (DM)</strong></td>
+                    <td>Texto cifrado AES-GCM 256 + IV.</td>
+                    <td>Firestore <code>v2_chats/{id}/messages</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Mensajes en claro</strong></td>
+                    <td>Mensajes de grupo, stickers (nombre + ruta de imagen) y datos asociados a archivos compartidos.</td>
+                    <td>Firestore <code>v2_chats/{id}/messages</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Archivos adjuntos</strong></td>
+                    <td>Archivos que eliges enviar, junto con su nombre, tipo y tamaño.</td>
+                    <td>Cloudinary; los enlaces y metadatos asociados se guardan en Firestore.</td>
+                </tr>
+                <tr>
+                    <td><strong>Metadatos de mensajes</strong></td>
+                    <td>ID y nombre del remitente, fecha/hora, estado de lectura, referencia a mensaje respondido.</td>
+                    <td>Firestore <code>v2_chats/{id}/messages</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Chats y grupos</strong></td>
+                    <td>Miembros, tipo (DM/grupo), nombre, foto, creador, último mensaje, contador de no leídos.</td>
+                    <td>Firestore <code>v2_chats</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Estado y presencia</strong></td>
+                    <td>Indicador en línea, última conexión, user-agent abreviado.</td>
+                    <td>Firestore <code>v2_users_status</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Datos técnicos de conexión</strong></td>
+                    <td>Dirección IP y datos técnicos necesarios para cargar páginas, bibliotecas y servicios externos.</td>
+                    <td>Los proveedores de alojamiento, fuentes, CDN y servicios externos reciben estos datos al atender cada solicitud; sus registros dependen de su configuración.</td>
+                </tr>
+                <tr>
+                    <td><strong>Rachas</strong></td>
+                    <td>Días consecutivos, último mensaje, usuarios involucrados.</td>
+                    <td>Firestore <code>v2_streaks</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Historiales</strong></td>
+                    <td>Cambios de foto e insignias adquiridas.</td>
+                    <td>Firestore <code>v2_photo_history</code>, <code>v2_badge_history</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Preferencias locales</strong></td>
+                    <td>Preferencias de la app, aceptación de términos e historial local de Niggi (hasta 50 mensajes).</td>
+                    <td>localStorage del dispositivo</td>
+                </tr>
+                <tr>
+                    <td><strong>Caché de mensajes</strong></td>
+                    <td>Últimos 100-150 mensajes por chat, sincronizados para uso offline.</td>
+                    <td>IndexedDB (<code>fluyt_cache</code>), máximo 48 h</td>
+                </tr>
+                <tr>
+                    <td><strong>Notificaciones email</strong></td>
+                    <td>Preferencia de notificaciones y fecha de vencimiento de Fluyt Super.</td>
+                    <td>Firestore <code>v2_users</code>; los avisos se envían mediante EmailJS si están activados.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mensajes a Niggi</strong></td>
+                    <td>El mensaje que escribes y los últimos elementos del historial reciente para generar la respuesta.</td>
+                    <td>Se envían a la API de Gemini de Google. El historial también se conserva en localStorage del dispositivo.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2.1. Perfil público y buscabilidad</h3>
+        <div class="highlight warning">
+            <p>Tu <strong>nombre de usuario y correo electrónico son indexables</strong> por el buscador interno de Fluyt. Cualquier usuario registrado puede localizarte tecleando tu nombre o email. Si no deseas ser encontrado de este modo, contacta con <strong>axolotlteamapp@gmail.com</strong> para valorar la limitación de la visibilidad de tu perfil.</p>
+        </div>
+
+        <h3>2.2. Estado en línea</h3>
+        <p>Fluyt puede mostrar tu <strong>estado en línea</strong> y tu última conexión. Puedes activar el modo invisible desde Ajustes; cuando está activado, tu estado se muestra como desconectado.</p>
+
+        <h2>3. Finalidades y Bases Legales</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Finalidad</th>
+                    <th>Base legal (RGPD art. 6)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Crear y gestionar tu cuenta</td>
+                    <td>Ejecución de un contrato (art. 6.1.b)</td>
+                </tr>
+                <tr>
+                    <td>Prestar el servicio de mensajería</td>
+                    <td>Ejecución de un contrato (art. 6.1.b)</td>
+                </tr>
+                <tr>
+                    <td>Mostrar tu perfil público a otros usuarios</td>
+                    <td>Ejecución de un contrato (art. 6.1.b)</td>
+                </tr>
+                <tr>
+                    <td>Mostrar estado en línea / última conexión</td>
+                    <td>Interés legítimo en la funcionalidad del servicio (art. 6.1.f)</td>
+                </tr>
+                <tr>
+                    <td>Gestionar gemas, insignias, rachas y compras</td>
+                    <td>Ejecución de un contrato (art. 6.1.b)</td>
+                </tr>
+                <tr>
+                    <td>Generar respuestas de Niggi a los mensajes que envías</td>
+                    <td>Prestación de la función de respuesta que solicitas (art. 6.1.b).</td>
+                </tr>
+                <tr>
+                    <td>Envío de notificaciones por email</td>
+                    <td>Consentimiento revocable (art. 6.1.a)</td>
+                </tr>
+                <tr>
+                    <td>Prevención del fraude y abuso</td>
+                    <td>Interés legítimo (art. 6.1.f)</td>
+                </tr>
+                <tr>
+                    <td>Atención de reclamaciones y ejercicio de derechos</td>
+                    <td>Obligación legal (art. 6.1.c)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Plazos de Conservación</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Dato</th>
+                    <th>Plazo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Datos de cuenta y perfil</td>
+                    <td>Mientras la cuenta esté activa. El flujo de eliminación de la app borra la cuenta de autenticación y el documento de usuario, pero no confirma la eliminación automática de todos los chats, mensajes, archivos u otros datos asociados.</td>
+                </tr>
+                <tr>
+                    <td>Mensajes y chats</td>
+                    <td>Mientras exista el chat. Al eliminar un mensaje para todos, el contenido visible se reemplaza por "Mensaje eliminado"; la conservación en copias o registros del proveedor depende de su configuración.</td>
+                </tr>
+                <tr>
+                    <td>Clave pública E2EE</td>
+                    <td>Mientras la cuenta exista.</td>
+                </tr>
+                <tr>
+                    <td>Clave privada E2EE</td>
+                    <td><strong>Solo en tu dispositivo</strong>. Al borrar los datos del navegador/WebView, se elimina permanentemente.</td>
+                </tr>
+                <tr>
+                    <td>Gemas y tarjetas regalo</td>
+                    <td>Se conservan mientras sean necesarios para gestionar los saldos, las tarjetas regalo y las incidencias, salvo que la ley exija conservarlos durante más tiempo.</td>
+                </tr>
+                <tr>
+                    <td>Historiales de foto e insignias</td>
+                    <td>Mientras la cuenta exista.</td>
+                </tr>
+                <tr>
+                    <td>Estado en línea</td>
+                    <td>Se actualiza al cambiar el estado. Los valores de última conexión pueden conservarse mientras la cuenta exista; no se fija un plazo de borrado separado.</td>
+                </tr>
+                <tr>
+                    <td>Caché de mensajes (IndexedDB)</td>
+                    <td>Máximo <strong>48 horas</strong>. Se borra automáticamente cada hora.</td>
+                </tr>
+                <tr>
+                    <td>Preferencias locales (localStorage)</td>
+                    <td>Hasta que las borres manualmente o limpies la caché desde Ajustes → Datos.</td>
+                </tr>
+                <tr>
+                    <td>Logs de Firebase</td>
+                    <td>Según el servicio y la configuración del proyecto.</td>
+                </tr>
+                <tr>
+                    <td>Correos de notificación</td>
+                    <td>Según la configuración y las políticas de EmailJS y del proveedor de correo.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5. Destinatarios y Encargados del Tratamiento</h2>
+        <p>No vendemos tus datos. Para prestar funciones de la app y servir sus páginas se utilizan proveedores externos, que pueden tratar datos técnicos o el contenido que les envías:</p>
+        <ul>
+            <li><strong>Google</strong> (Firebase Authentication, Firestore, Google Fonts y API de Gemini). Niggi envía el mensaje y parte del historial reciente a Gemini para generar una respuesta.</li>
+            <li><strong>Cloudinary</strong> (alojamiento de archivos adjuntos que eliges enviar en chats).</li>
+            <li><strong>EmailJS y Gmail</strong> (envío de notificaciones por correo cuando están habilitadas; intervienen la dirección del destinatario y el nombre del remitente).</li>
+            <li><strong>GitHub Pages</strong> (alojamiento del portal y la aplicación web en <code>fluytapp.github.io</code>).</li>
+            <li><strong>api.qrserver.com</strong> (generación de imágenes QR; recibe la URL incluida en el código y datos técnicos de la solicitud).</li>
+            <li><strong>jsDelivr</strong> (distribución de la biblioteca de EmailJS que carga la aplicación).</li>
+        </ul>
+        <p>También podemos comunicar datos a <strong>autoridades judiciales o administrativas</strong> cuando exista una obligación legal, y a la <strong>Agencia Española de Protección de Datos</strong> cuando sea requerido.</p>
+
+        <h2>6. Transferencias Internacionales</h2>
+        <div class="highlight warning">
+            <p>Los proveedores utilizados pueden procesar datos en países fuera del Espacio Económico Europeo. El país y las garantías aplicables dependen del servicio y de la configuración del proyecto. Puedes solicitar información sobre las garantías aplicables escribiendo a <strong>axolotlteamapp@gmail.com</strong>.</p>
+        </div>
+
+        <h2>7. Cifrado de Extremo a Extremo</h2>
+        <h3>7.1. Qué SÍ está cifrado</h3>
+        <ul>
+            <li><strong>Texto de mensajes en chats privados (uno a uno)</strong>: cifrado con AES-GCM 256 bits y clave derivada por ECDH P-256.</li>
+            <li>La <strong>clave privada nunca sale de tu dispositivo</strong> y nuestros servidores solo ven el texto cifrado y el vector de inicialización (IV).</li>
+            <li>Ni siquiera aXolotl Team puede leer el contenido de esos mensajes.</li>
+        </ul>
+
+        <h3>7.2. Qué NO está cifrado</h3>
+        <p>Por transparencia, las siguientes partes <strong>no aplican E2EE actualmente</strong>:</p>
+        <ul>
+            <li>Mensajes en <strong>chats de grupo</strong>.</li>
+            <li><strong>Stickers</strong> (nombre y ruta de imagen).</li>
+            <li><strong>Archivos de la Caja Fuerte</strong>.</li>
+            <li>Las conversaciones con <strong>Niggi</strong>, que se envían a la API de Gemini.</li>
+            <li><strong>Metadatos</strong>: identidad del remitente, nombre visible, fecha/hora, estado de lectura, respuestas.</li>
+            <li>El <strong>preview del último mensaje</strong> cuando el mensaje no es cifrado.</li>
+            <li>Los campos <code>searchName</code> y <code>email</code>, necesarios para el buscador de usuarios.</li>
+        </ul>
+
+        <h3>7.3. Limitaciones del cifrado</h3>
+        <ul>
+            <li><strong>Sin forward secrecy:</strong> la misma clave derivada se usa para todos los mensajes del chat.</li>
+            <li><strong>Sin verificación de fingerprints:</strong> no podemos garantizar resistencia total a ataques MITM sofisticados.</li>
+            <li><strong>Reenvío en claro:</strong> si el destinatario aún no ha generado su clave pública, el mensaje se enviará sin cifrar con un aviso al remitente.</li>
+        </ul>
+
+        <h3>7.4. Clave privada del usuario</h3>
+        <p>Tu clave privada E2EE se guarda en el <code>localStorage</code> del dispositivo <strong>sin cifrar con contraseña adicional</strong>. Esto implica:</p>
+        <ul>
+            <li>Cualquier persona con acceso físico o lógico al dispositivo y tu sesión iniciada puede leerla.</li>
+            <li>Si borras los datos del navegador o del WebView (en la APK Android), <strong>se pierde permanentemente</strong>.</li>
+            <li>Puedes <strong>exportarla e importarla</strong> desde Ajustes → Datos para hacer copias de seguridad. <strong>Nunca la compartas</strong> con nadie, ni siquiera con el equipo de Fluyt.</li>
+        </ul>
+
+        <h2>8. Seguridad de los Datos</h2>
+        <p>Entre las medidas visibles en la aplicación se encuentran:</p>
+        <ul>
+            <li>Conexiones HTTPS para el portal y la aplicación web.</li>
+            <li><strong>Cifrado de extremo a extremo</strong> (AES-GCM 256) en mensajes privados.</li>
+            <li>Autenticación delegada en Firebase Authentication.</li>
+        </ul>
+        <p>La protección de los datos que no están cifrados de extremo a extremo también depende de la configuración de los servicios utilizados y del dispositivo del usuario. Ningún sistema es 100% seguro. Cuando la ley lo exija, notificaremos las brechas a la autoridad de control y a las personas afectadas.</p>
+
+        <h2>9. Cookies y Almacenamiento Local</h2>
+        <p><strong>Fluyt no utiliza cookies de rastreo, publicidad ni analítica de terceros.</strong></p>
+        <p>Sí utilizamos los siguientes mecanismos de almacenamiento local, imprescindibles para el funcionamiento del servicio:</p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mecanismo</th>
+                    <th>Uso</th>
+                    <th>Caducidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>localStorage</code></td>
+                    <td>Preferencias, clave privada E2EE, paquetes de stickers, aceptación de términos e historial local de Niggi (hasta 50 mensajes).</td>
+                    <td>Indefinida hasta borrado manual</td>
+                </tr>
+                <tr>
+                    <td><code>IndexedDB</code> (<code>fluyt_cache</code>)</td>
+                    <td>Caché offline de mensajes recientes.</td>
+                    <td>Máx. 48 h</td>
+                </tr>
+                <tr>
+                    <td><code>sessionStorage</code></td>
+                    <td>Control de avisos mostrados durante la sesión (p. ej., bienvenida).</td>
+                    <td>Hasta cerrar la pestaña</td>
+                </tr>
+                <tr>
+                    <td><code>Firebase Auth</code></td>
+                    <td>Token de sesión persistente.</td>
+                    <td>Renovación automática hasta cierre de sesión</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Los datos del navegador pueden borrarse desde sus opciones de almacenamiento. Esto también puede eliminar preferencias, el historial local de Niggi y la clave privada E2EE si no la exportaste. Borrar la caché de mensajes dentro de Fluyt no equivale a borrar todos los datos locales.</p>
+
+        <h2>10. Tus Derechos (RGPD)</h2>
+        <p>Como interesado, tienes derecho a:</p>
+        <ul>
+            <li><strong>Acceso:</strong> conocer qué datos tratamos sobre ti.</li>
+            <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+            <li><strong>Supresión ("derecho al olvido"):</strong> solicitar el borrado de tus datos.</li>
+            <li><strong>Limitación:</strong> restringir el tratamiento en ciertos supuestos.</li>
+            <li><strong>Oposición:</strong> oponerte al tratamiento basado en interés legítimo.</li>
+            <li><strong>Portabilidad:</strong> recibir tus datos en formato estructurado (JSON) y poder transmitirlos a otro responsable.</li>
+            <li><strong>Retirada del consentimiento:</strong> revocar en cualquier momento el consentimiento prestado (p. ej., para las notificaciones por email).</li>
+            <li><strong>No ser objeto de decisiones automatizadas:</strong> Fluyt no toma decisiones automatizadas con efectos jurídicos sobre ti.</li>
+        </ul>
+        <div class="highlight">
+            <p><strong>Portabilidad del cifrado:</strong> puedes exportar tu clave privada E2EE desde <strong>Ajustes → Datos → Exportar clave</strong> para conservar la capacidad de descifrar tus mensajes en otro dispositivo. Si pierdes esa clave, no podremos recuperarla ni descifrar mensajes por ti.</p>
+        </div>
+
+        <h2>11. Ejercicio de Derechos</h2>
+        <p>Para ejercer cualquiera de estos derechos:</p>
+        <ul>
+            <li>Envía un correo a <strong>axolotlteamapp@gmail.com</strong> indicando en el asunto "Protección de Datos" y especificando el derecho que deseas ejercer.</li>
+            <li>Adjunta una copia del documento que acredite tu identidad (DNI, pasaporte o similar) si existe duda razonable sobre tu identificación.</li>
+            <li>Responderemos en un plazo máximo de <strong>un mes</strong>, prorrogable otros dos meses en casos complejos (art. 12 RGPD).</li>
+        </ul>
+        <p>Para los derechos que la propia app permite ejercer directamente:</p>
+        <ul>
+            <li><strong>Acceso y portabilidad parcial:</strong> Ajustes → Datos → Exportar datos (JSON / TXT).</li>
+            <li><strong>Rectificación:</strong> Ajustes → Cuenta / Perfil.</li>
+            <li><strong>Supresión:</strong> Ajustes → Cuenta → Eliminar cuenta.</li>
+        </ul>
+        <p>La eliminación desde la app no garantiza el borrado en cascada de todos los registros relacionados. Para solicitar la supresión de los datos restantes, contacta con el responsable.</p>
+
+        <h2>12. Menores de Edad</h2>
+        <p>Fluyt está dirigido a personas de <strong>14 años o más</strong>. No se ofrece un proceso de registro con consentimiento parental para menores de 14 años; si no tienes esa edad, no te registres.</p>
+        <p>Si detectamos que hemos recopilado datos de un menor sin el consentimiento requerido, los eliminaremos de inmediato. Los padres o tutores pueden escribir a <strong>axolotlteamapp@gmail.com</strong> para solicitar la supresión.</p>
+
+        <h2>13. Notificación de Brechas de Seguridad</h2>
+        <p>En caso de brecha de seguridad que afecte a datos personales:</p>
+        <ul>          
+            <li>Si la brecha implica un alto riesgo para tus derechos y libertades, te informaremos directamente y sin dilación indebida (art. 34 RGPD), indicando la naturaleza de la brecha, las posibles consecuencias y las medidas adoptadas.</li>
+        </ul>
+
+        <h2>14. Cambios en esta Política</h2>
+        <p>Podemos actualizar esta Política de Privacidad para reflejar cambios técnicos, legales u organizativos. Cuando los cambios sean <strong>sustanciales</strong>, te avisaremos con al menos <strong>15 días de antelación</strong> mediante aviso en la aplicación o correo electrónico. La fecha de "última actualización" al inicio del documento indica la versión vigente.</p>
+
+        <h2>15. Autoridad de Control</h2>
+        <p>Si consideras que no hemos atendido correctamente tus derechos, puedes presentar una reclamación ante la <strong>Agencia Española de Protección de Datos (AEPD)</strong>:</p>
+        <ul>
+            <li>Sitio web: <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a></li>
+            <li>Dirección: C/ Jorge Juan, 6, 28001 Madrid (España)</li>
+        </ul>
+        <p>También puedes acudir a la autoridad de control de tu país de residencia si resides en otro Estado miembro de la UE.</p>
+
+        <h2>16. Contacto</h2>
+        <p>Para cualquier consulta, reclamación o solicitud relacionada con la protección de datos:</p>
+        <ul>
+            <li>Email: <strong>axolotlteamapp@gmail.com</strong></li>
+            <li>Portal: <a href="https://fluytapp.github.io/">fluytapp.github.io</a></li>
+        </ul>
+
+        <nav class="back-button" aria-label="Enlaces relacionados">
+            <a href="https://fluytapp.github.io/" style="color:white">Fluyt</a> ·
+            <a href="/terms/" style="color:white">Términos de uso</a> ·
+            <a href="/help/" style="color:white">Centro de ayuda</a>
+        </nav>
+
+        <div class="last-updated">
+            <p>© 2026 aXolotl Team · Fluyt · Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+</body>
+</html>
