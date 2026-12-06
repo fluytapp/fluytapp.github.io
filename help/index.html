@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080c14" />
+
+  <title>Centro de ayuda de Fluyt | Chats, cuenta y tarjetas regalo</title>
+  <meta name="description" content="Encuentra ayuda sobre Fluyt: inicio de sesión, chats y cifrado, privacidad, Niggi, gemas, tarjetas regalo y gestión de tu cuenta." />
+  <meta name="author" content="aXolotl Team" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://fluytapp.github.io/help/" />
+  <link rel="alternate" hreflang="es" href="https://fluytapp.github.io/help/" />
+  <link rel="alternate" hreflang="x-default" href="https://fluytapp.github.io/help/" />
+
+  <!-- ============ FAVICON ============ -->
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- ============ OPEN GRAPH ============ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fluyt" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Centro de ayuda de Fluyt" />
+  <meta property="og:description" content="Respuestas sobre cuenta, chats, privacidad, Niggi, gemas y tarjetas regalo de Fluyt." />
+  <meta property="og:url" content="https://fluytapp.github.io/help/" />
+  <meta property="og:image" content="https://fluytapp.github.io/assets/img/fluyt.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Centro de Ayuda de Fluyt" />
+
+  <!-- ============ TWITTER CARD ============ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Centro de ayuda de Fluyt" />
+  <meta name="twitter:description" content="Ayuda sobre cuenta, chats, privacidad, Niggi y tarjetas regalo." />
+  <meta name="twitter:image" content="https://fluytapp.github.io/assets/img/fluyt.png" />
+
+  <!-- ============ JSON-LD BASE ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://fluytapp.github.io/#organization",
+        "name": "Fluyt",
+        "url": "https://fluytapp.github.io/",
+        "logo": { "@type": "ImageObject", "url": "https://fluytapp.github.io/assets/img/fluyt.png" },
+        "email": "axolotlteamapp@gmail.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://fluytapp.github.io/#website",
+        "url": "https://fluytapp.github.io/",
+        "name": "Fluyt",
+        "publisher": { "@id": "https://fluytapp.github.io/#organization" },
+        "inLanguage": "es"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://fluytapp.github.io/help/#webpage",
+        "url": "https://fluytapp.github.io/help/",
+        "name": "Centro de ayuda de Fluyt",
+        "isPartOf": { "@id": "https://fluytapp.github.io/#website" },
+        "inLanguage": "es",
+        "breadcrumb": { "@id": "https://fluytapp.github.io/help/#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://fluytapp.github.io/help/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Fluyt", "item": "https://fluytapp.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Centro de ayuda", "item": "https://fluytapp.github.io/help/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       RESET Y BASE
+       ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    button:focus { outline: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid #4a8cf7;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #000000;
+      color: #e8edf5;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% -10%, rgba(38, 88, 171, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 110%, rgba(38, 88, 171, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       HEADER — con más aire arriba
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 12, 20, 0.78);
+      backdrop-filter: blur(14px) saturate(1.2);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: env(safe-area-inset-top);
+      animation: headerIn 0.55s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+    }
+
+    @keyframes headerIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 22px 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2658ab, #4a8cf7);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(38, 88, 171, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+      animation: logoIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+
+    @keyframes logoIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .logo img {
+      width: 68%;
+      height: 68%;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: #f2f6fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title .accent {
+      color: #4a8cf7;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       MAIN — con más aire arriba
+       ============================================================ */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      margin-bottom: 26px;
+    }
+
+    .intro {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #8796ab;
+      margin-bottom: 20px;
+      max-width: 60ch;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 0.9, 0.28, 1) 0.08s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       BUSCADOR
+       ============================================================ */
+    .search-box {
+      position: relative;
+      display: block;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 0.9, 0.28, 1) 0.14s both;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 50px;
+      padding: 0 44px 0 44px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #e8edf5;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      -webkit-appearance: none;
+    }
+    .search-box input::placeholder { color: #5a6880; }
+    .search-box input:focus {
+      border-color: #2658ab;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 4px rgba(38, 88, 171, 0.15);
+    }
+    .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #5a6880;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      border-radius: 50%;
+      color: #8796ab;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .clear-btn:hover { background: rgba(255, 255, 255, 0.12); color: #e8edf5; }
+    .clear-btn.visible { display: flex; }
+    .clear-btn svg { width: 14px; height: 14px; }
+
+    /* ============================================================
+       CATEGORÍAS
+       ============================================================ */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin: 0 -20px 20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x proximity;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .categories button {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
+      color: #8796ab;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+    }
+    .categories button:nth-child(1) { animation-delay: 0.20s; }
+    .categories button:nth-child(2) { animation-delay: 0.24s; }
+    .categories button:nth-child(3) { animation-delay: 0.28s; }
+    .categories button:nth-child(4) { animation-delay: 0.32s; }
+    .categories button:nth-child(5) { animation-delay: 0.36s; }
+    .categories button:nth-child(6) { animation-delay: 0.40s; }
+    .categories button:nth-child(7) { animation-delay: 0.44s; }
+
+    .categories button:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e8edf5;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .categories button[aria-selected="true"] {
+      background: #2658ab;
+      border-color: #2658ab;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(38, 88, 171, 0.3);
+    }
+
+    /* ============================================================
+       LISTA FAQ
+       ============================================================ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+    }
+    .faq-item:nth-child(1) { animation-delay: 0.24s; }
+    .faq-item:nth-child(2) { animation-delay: 0.28s; }
+    .faq-item:nth-child(3) { animation-delay: 0.32s; }
+    .faq-item:nth-child(4) { animation-delay: 0.36s; }
+    .faq-item:nth-child(5) { animation-delay: 0.40s; }
+    .faq-item:nth-child(6) { animation-delay: 0.44s; }
+    .faq-item:nth-child(7) { animation-delay: 0.48s; }
+    .faq-item:nth-child(n+8) { animation-delay: 0.52s; }
+
+    .faq-item:hover {
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .faq-item.is-open {
+      border-color: rgba(77, 139, 255, 0.22);
+      background: rgba(38, 88, 171, 0.05);
+    }
+
+    .faq-item[hidden] { display: none !important; }
+
+    .faq-item summary {
+      padding: 16px 18px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #e8edf5;
+      line-height: 1.4;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::marker { content: ''; }
+
+    .q-text { flex: 1; }
+
+    .chevron {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: #5a6880;
+      transition: transform 0.28s cubic-bezier(0.22, 0.9, 0.28, 1), color 0.2s ease;
+    }
+    .faq-item[open] .chevron,
+    .faq-item.is-open .chevron {
+      transform: rotate(180deg);
+      color: #4a8cf7;
+    }
+
+    /* ============================================================
+       RESPUESTA
+       ============================================================ */
+    .faq-answer { overflow: hidden; }
+
+    .faq-answer-inner {
+      padding: 0 18px 18px;
+      color: #b3c0d4;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .faq-answer-inner p { margin-bottom: 10px; }
+    .faq-answer-inner p:last-child { margin-bottom: 0; }
+    .faq-answer-inner strong { color: #eaf0fa; font-weight: 600; }
+
+    .highlight {
+      display: inline-block;
+      background: rgba(38, 88, 171, 0.2);
+      color: #4a8cf7;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .faq-answer-inner ul,
+    .faq-answer-inner ol {
+      padding-left: 0;
+      list-style: none;
+      margin: 8px 0;
+    }
+
+    .faq-answer-inner ul > li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+    .faq-answer-inner ul > li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 0.72em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4a8cf7;
+      opacity: 0.7;
+    }
+
+    .faq-answer-inner ol { counter-reset: step; }
+    .faq-answer-inner ol > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .faq-answer-inner ol > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 22px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8796ab;
+    }
+
+    /* ============================================================
+       SIN RESULTADOS
+       ============================================================ */
+    .no-results {
+      text-align: center;
+      padding: 48px 20px;
+      color: #5a6880;
+      animation: fadeUp 0.4s ease both;
+    }
+    .no-results svg {
+      width: 40px;
+      height: 40px;
+      color: #3a4656;
+      margin-bottom: 14px;
+    }
+    .no-results p { font-size: 15px; color: #8796ab; margin-bottom: 6px; }
+    .no-results small { font-size: 13px; color: #5a6880; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 13px;
+      color: #5a6880;
+      line-height: 1.7;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 0.9, 0.28, 1) 0.55s both;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer a { color: #4a8cf7; text-decoration: none; transition: color 0.2s ease; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    .footer-copy {
+      font-size: 11.5px;
+      color: #4a5468;
+      margin-top: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 520px) {
+      .header-inner { padding: 18px 16px 14px; }
+      .brand-title { font-size: 16.5px; }
+      main { padding: 28px 16px 40px; }
+      .categories { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+      .faq-item summary { padding: 14px 16px; font-size: 14.5px; }
+      .faq-answer-inner { padding: 0 16px 16px; font-size: 13.5px; }
+      .search-box input { font-size: 16px; }
+      .site-footer { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 380px) {
+      .brand-title { font-size: 15px; }
+      .logo { width: 36px; height: 36px; }
+      main { padding-top: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/img/fluyt.png" alt=""
+               onerror="this.style.display='none';" />
+        </div>
+        <h1 class="brand-title">Centro de Ayuda <span class="accent">Fluyt</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <p class="intro">
+        Ayuda práctica sobre la app Fluyt: cuenta, chats, privacidad, cifrado,
+        Niggi, gemas, tarjetas regalo y gestión de datos.
+      </p>
+
+      <search class="search-box" role="search">
+        <label for="searchInput" class="sr-only">Buscar en el Centro de Ayuda</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.5" y2="16.5"/>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Buscar en el centro de ayuda…" autocomplete="off" enterkeyhint="search" />
+        <button class="clear-btn" id="clearSearch" type="button" aria-label="Limpiar búsqueda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </search>
+    </section>
+
+    <nav class="categories" id="categoriesContainer" role="tablist" aria-label="Filtrar por categoría">
+      <button role="tab" aria-selected="true" data-cat="all">Todas</button>
+      <button role="tab" aria-selected="false" data-cat="cuenta">Cuenta y perfil</button>
+      <button role="tab" aria-selected="false" data-cat="chats">Chats y mensajes</button>
+      <button role="tab" aria-selected="false" data-cat="grupos">Grupos</button>
+      <button role="tab" aria-selected="false" data-cat="emojis">Emojis y stickers</button>
+      <button role="tab" aria-selected="false" data-cat="tienda">Gemas y tienda</button>
+      <button role="tab" aria-selected="false" data-cat="otros">Otros</button>
+    </nav>
+
+    <section class="faq-list" id="faqList" aria-label="Preguntas frecuentes">
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-1">
+        <summary>
+          <span class="q-text">¿Cómo abrir los ajustes de la app?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Para acceder a los ajustes de Fluyt:</p>
+          <ol>
+            <li>Desde la pantalla principal de <strong>chats</strong>, mira en la <strong>esquina derecha inferior</strong>.</li>
+            <li>Verás el icono de engranaje. <strong>Pulsa sobre él</strong>.</li>
+            <li>Se abrirá un menú con opciones sobre <strong>tu cuenta</strong>, <strong>el diseño de chats </strong>, <strong>centro de gestión de datos (exportación de datos, claves de cifrado, gestión de cache y datos locales)</strong>…</li>
+          </ol>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-2">
+        <summary>
+          <span class="q-text">¿Cómo refrescar o recargar los datos de la app?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>La lista de chats y los mensajes se actualizan automáticamente cuando hay conexión. Si la app deja de responder o ves información antigua, comprueba tu conexión y pulsa <strong>Actualizar chats</strong> en la barra superior. También puedes recargar la página web o cerrar y volver a abrir la app.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-3">
+        <summary>
+          <span class="q-text">¿Cómo editar mi perfil (nombre, foto, biografía…)?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Abre el menú de usuario pulsando sobre <span class="highlight">"≡"</span> en la esquina superior derecha.</li>
+            <li>Selecciona el botón de <strong>perfil</strong>.</li>
+            <li>En la parte inferior del perfil, pulsa <strong>el icono del lapiz</strong>.</li>
+            <li>Ahora puedes cambiar tu <strong>nombre</strong>, <strong>biografía</strong>, <strong>redes sociales</strong> y <strong>foto de perfil</strong>.</li>
+            <li>Pulsa <strong>Guardar cambios</strong> cuando termines.</li>
+          </ol>
+          <p>La opción de subir foto tiene un coste de 10 💎 y admite solo imágenes o GIFs por debajo de 4MB.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-4">
+        <summary>
+          <span class="q-text">¿Cómo cerrar sesión?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Abre el menú de usuario pulsando sobre <span class="highlight">"≡"</span> en la esquina superior derecha.</li>
+            <li>Selecciona el botón de <strong>cerrar sesión</strong>.</li>
+            <li>Confirma la acción en el diálogo que aparece.</li>
+          </ol>
+          <p>Una vez cerrada la sesión, volverás a la pantalla de inicio de sesión/registro. También puedes cerrar sesión desde la pantalla de ajustes en la sección de cuenta.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-5">
+        <summary>
+          <span class="q-text">¿Cómo crear un nuevo chat privado o grupo?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>En la pantalla principal, pulsa el botón <strong>"＋"</strong> en la esquina inferior derecha.</li>
+            <li>Selecciona <strong>Nuevo chat privado</strong> o <strong>Nuevo grupo</strong>.</li>
+            <li>Introduce el <strong>correo electrónico</strong> del usuario con el que quieras chatear o el nombre del grupo y el correo del primer miembro.</li>
+            <li>Pulsa <strong>Crear</strong> y el chat aparecerá en tu lista.</li>
+          </ol>
+          <p>También puedes abrir un chat con otro usuario buscándolo en el buscador global y presionando <span class="highlight">"Chatear"</span> sobre dicho usuario.</p>
+          <p><strong>Nota:</strong> el usuario debe estar registrado en Fluyt para poder añadirlo.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-6">
+        <summary>
+          <span class="q-text">¿Cómo enviar un mensaje de texto?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Abre el chat deseado desde la lista principal.</li>
+            <li>En la parte inferior, verás un campo de texto con el placeholder <span class="highlight">"Escribe un mensaje…"</span>.</li>
+            <li>Escribe tu mensaje y pulsa el botón <strong>➤</strong> (enviar) o presiona <strong>Enter</strong>.</li>
+          </ol>
+          <p>Tu mensaje aparecerá en el chat y se actualizará para el otro usuario en tiempo real.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="emojis" id="pregunta-7">
+        <summary>
+          <span class="q-text">¿Cómo usar emojis en mis mensajes?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Dentro de un chat, junto al campo de texto, pulsa el botón <span class="highlight">+</span>.</li>
+            <li>Se abrirá un desplegable con varias opciones. Pulsa el botón de emoji</li>
+            <li>Se abrirá un panel con una <strong>amplia selección de emojis</strong> organizados por categorías.</li>
+            <li>Pulsa sobre cualquier emoji para <strong>insertarlo automáticamente</strong> en el campo de texto.</li>
+            <li>Puedes cambiar entre la pestaña <strong>Emojis</strong> y <strong>Stickers</strong> desde la parte superior del panel.</li>
+          </ol>
+          <p>El panel se cerrará al hacer clic fuera de él o al presionar <strong>Escape</strong>.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="emojis" id="pregunta-8">
+        <summary>
+          <span class="q-text">¿Cómo enviar stickers?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Abre el panel de emojis/stickers con el botón de emoji dentro del menú desplegable en un chat.</li>
+            <li>Pulsa la pestaña <strong>Stickers</strong>.</li>
+            <li>Si no tienes stickers descargados, verás un botón <strong>"Descargar paquetes"</strong>: púlsalo para ver los paquetes disponibles.</li>
+            <li>Selecciona el paquete que quieras y pulsa <strong>Descargar</strong>. Los stickers se guardarán localmente.</li>
+            <li>Para enviar un sticker, simplemente <strong>pulsa sobre él</strong> y se enviará como un mensaje especial.</li>
+          </ol>
+          <p><strong>Nota:</strong> los stickers se envían como imágenes, no como texto.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-9">
+        <summary>
+          <span class="q-text">¿Cómo responder a un mensaje específico?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Pulsa una vez sobre el mensaje que quieras responder.</li>
+            <li>Se abrirá un menú con opciones. Selecciona <strong>Responder</strong>.</li>
+            <li>El campo de texto mostrará un indicador de que estás respondiendo a ese mensaje.</li>
+            <li>Escribe tu respuesta y envíala normalmente.</li>
+          </ol>
+          <p>El mensaje original aparecerá citado encima de tu respuesta.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-10">
+        <summary>
+          <span class="q-text">¿Cómo eliminar un mensaje (para mí o para todos)?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Pulsa sobre el mensaje que deseas eliminar.</li>
+            <li>En el menú verás dos opciones (si eres el autor):</li>
+          </ol>
+          <ul>
+            <li><strong>Eliminar para mí</strong>: el mensaje desaparece solo de tu vista.</li>
+            <li><strong>Eliminar para todos</strong>: el texto del mensaje se sustituye por «Mensaje eliminado» para los participantes.</li>
+          </ul>
+          <p><strong>Nota:</strong> si no eres el autor, solo verás la opción "Eliminar para mí".</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-11">
+        <summary>
+          <span class="q-text">¿Cómo vaciar o eliminar un chat completo?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Desde la lista de chats, pulsa sobre el <strong>botón de tres puntos (⋯)</strong> a la derecha de cada chat.</li>
+            <li>Selecciona <strong>Vaciar chat</strong>: elimina los mensajes del chat compartido, por lo que también desaparecen para los demás participantes.</li>
+            <li>O selecciona <strong>Eliminar chat</strong>: elimina los mensajes y el documento del chat compartido; otros participantes pueden dejar de verlo también.</li>
+          </ol>
+          <p>Ambas acciones requieren confirmación.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="grupos" id="pregunta-12">
+        <summary>
+          <span class="q-text">¿Cómo gestionar los miembros de un grupo?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>En la pantalla de chats, busca el grupo y pulsa el botón de <strong>tres puntos (⋯)</strong> a la derecha de la tarjeta.</li>
+            <li>Selecciona <strong>Gestionar miembros</strong>.</li>
+            <li>Verás la lista de miembros actuales. Puedes <strong>eliminar</strong> a cualquier miembro pulsando el botón <strong>−</strong> junto a su nombre.</li>
+            <li>Para añadir un nuevo miembro, pulsa <strong>Añadir nuevo miembro</strong>, introduce su correo y confirma.</li>
+          </ol>
+          <p><strong>Nota:</strong> la app identifica al creador del grupo como administrador. Los permisos efectivos para añadir o quitar miembros dependen de la configuración de acceso del servicio.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="grupos" id="pregunta-13">
+        <summary>
+          <span class="q-text">¿Cómo cambiar la foto de un grupo?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>En la pantalla de chats, busca el grupo y pulsa el botón de <strong>tres puntos (⋯)</strong> a la derecha de la tarjeta.</li>
+            <li>Pulsa <strong>Ver perfil</strong>.</li>
+            <li>En la vista de información del grupo, verás la foto actual. <strong>Pulsa sobre ella</strong>.</li>
+            <li>Selecciona una imagen de tu dispositivo (máximo 200 KB).</li>
+            <li>La foto se actualizará automáticamente para todos los miembros.</li>
+          </ol>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="tienda" id="pregunta-14">
+        <summary>
+          <span class="q-text">¿Qué son las gemas y cómo obtenerlas?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Las <strong>gemas 💎</strong> son la moneda virtual de Fluyt. Sirven para comprar fotos de perfil, insignias y otros objetos en la tienda.</p>
+          <p>Puedes obtener gemas de varias formas:</p>
+          <ul>
+            <li><strong>Rachas de conversación:</strong> al mantener una racha diaria con otro usuario, recibes gemas en hitos (3, 7, 10, 14, 30 días y otros).</li>
+            <li><strong>Eventos especiales:</strong> participa en eventos dentro de la app.</li>
+            <li><strong>Tarjetas regalo:</strong> canjea códigos de gemas.</li>
+          </ul>
+          <p>Para ver tu saldo dirígete a la sección de <strong>Tienda</strong> en el icono del menú inferior.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="tienda" id="pregunta-15">
+        <summary>
+          <span class="q-text">¿Cómo comprar fotos de perfil o insignias en la tienda?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>En la barra inferior, pulsa el icono de la <strong>tienda</strong>.</li>
+            <li>Si deslizas hacia abajo verás dos secciones: <strong>Fotos de perfil</strong> e <strong>Insignias</strong>.</li>
+            <li>Navega y elige el producto que te guste. Cada uno tiene un precio en gemas.</li>
+            <li>Pulsa <strong>Comprar ahora</strong> (u <strong>Obtener insignia</strong>) y confirma la compra.</li>
+            <li>La foto de perfil se aplicará automáticamente, y las insignias se añadirán a tu colección.</li>
+          </ol>
+          <p><strong>Nota:</strong> necesitas suficientes gemas para completar la compra.</p>
+          <p>La tarjeta <strong>Fluyt Super</strong> desbloquea un mes por 1.000 gemas. Incluye archivos de hasta 200 MB, 10 subidas diarias, notificaciones por email ilimitadas y ediciones de perfil ilimitadas.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-16">
+        <summary>
+          <span class="q-text">¿Cómo activar o desactivar las notificaciones por email?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Abre <strong>Ajustes</strong> desde el menú de usuario.</li>
+            <li>En la sección <strong>Cuenta</strong>, activa o desactiva el interruptor de notificaciones por email.</li>
+          </ol>
+          <p>Esta opción requiere <strong>Fluyt Super</strong>. Con Super recibirás avisos por mensajes sin leer mientras no estés activo en Fluyt.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="otros" id="pregunta-17">
+        <summary>
+          <span class="q-text">¿Qué es la "Caja Fuerte" (SafeBox) y cómo usarla?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>La <strong>Caja Fuerte</strong> permite compartir archivos entre usuarios. Los archivos y adjuntos no están protegidos por el cifrado de extremo a extremo de los mensajes privados; evita subir contenido que necesite ese nivel de confidencialidad.</p>
+          <ol>
+            <li>En la barra inferior, pulsa el icono de la <strong>caja fuerte</strong>.</li>
+            <li>Verás tres pestañas: <strong>Recibidos</strong>, <strong>Enviados</strong> y <strong>Enviar</strong>.</li>
+            <li>Para enviar un archivo, ve a <strong>Enviar</strong>, introduce el correo del destinatario y arrastra o selecciona el archivo.</li>
+            <li>Puedes añadir un mensaje opcional y luego pulsar <strong>Enviar a Caja Fuerte</strong>.</li>
+          </ol>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="otros" id="pregunta-18">
+        <summary>
+          <span class="q-text">¿Qué es Niggi y cómo funciona?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p><strong>Niggi</strong> es el asistente de inteligencia artificial de Fluyt y usa la API de Gemini de Google para generar respuestas.</p>
+          <ol>
+            <li>En la pantalla principal, busca el icono de <strong>Niggi</strong> en la parte inferior derecha (junto al botón ＋).</li>
+            <li>Pulsa sobre él para abrir el chat con Niggi.</li>
+            <li>Escribe tu pregunta o mensaje y pulsa enviar. Niggi te responderá con información útil.</li>
+          </ol>
+          <p>El mensaje que envías y parte del historial reciente se transmiten a Google. Fluyt guarda hasta 50 mensajes del historial en el almacenamiento local del navegador o WebView. No envíes contraseñas, datos financieros ni información sensible a Niggi.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-19">
+        <summary>
+          <span class="q-text">¿Cómo buscar un chat o mensaje específico?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>En la pantalla principal de chats, verás una barra de búsqueda con el placeholder <span class="highlight">"Buscar chats y grupos…"</span>.</li>
+            <li>Escribe el nombre del chat, grupo o parte del contenido de un último mensaje.</li>
+            <li>Los resultados se filtrarán automáticamente mientras escribes.</li>
+          </ol>
+          <p>La búsqueda busca tanto en nombres de chats como en el texto del último mensaje.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-20">
+        <summary>
+          <span class="q-text">¿Cómo funciona la racha (streak) de conversación?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>La <strong>racha (streak)</strong> es una bonificación por chatear con la misma persona <strong>todos los días</strong> sin interrupción.</p>
+          <ul>
+            <li>Se activa al enviar un mensaje en un chat privado.</li>
+            <li>Si ambos usuarios se envían al menos un mensaje al día, la racha aumenta en 1.</li>
+            <li>Un mensaje enviado en el chat privado actualiza la racha del par una vez al día; no es necesario que ambos envíen un mensaje ese día.</li>
+            <li>Los hitos de recompensa son 3, 7, 10, 14, 30, 60, 100 y 365 días. Las gemas se conceden a ambos usuarios.</li>
+            <li>Si se pierde un día, la siguiente interacción comienza una nueva racha.</li>
+          </ul>
+          <p>Puedes ver tu racha actual tocando el indicador <span class="highlight">🔥 X días</span> en la parte superior del chat.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="otros" id="pregunta-21">
+        <summary>
+          <span class="q-text">¿Cómo compartir mi perfil con otras personas?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <ol>
+            <li>Abre el menú de usuario pulsando sobre <strong>≡</strong> en la esquina superior derecha de la pantalla principal.</li>
+            <li>Selecciona el botón de <strong>perfil</strong>.</li>
+            <li>Pulsa el botón <strong>Compartir</strong>.</li>
+            <li>Se copiará al portapapeles un texto con tu nombre, correo, gemas y biografía, junto con el enlace a la app web de Fluyt.</li>
+          </ol>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-22">
+        <summary>
+          <span class="q-text">¿Cómo iniciar sesión en Fluyt Web?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Abre <a href="https://fluytapp.github.io/web/">Fluyt Web</a> y, si no hay una sesión activa, introduce el correo y la contraseña de tu cuenta. Si aún no tienes cuenta, usa la opción de registro. No compartas tu contraseña con otras personas.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="tienda" id="pregunta-23">
+        <summary>
+          <span class="q-text">¿Cómo comprar o canjear una tarjeta regalo de Fluyt?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Abre <a href="https://fluytapp.github.io/gift/">Tarjetas regalo</a> e inicia sesión. En la sección de compra puedes usar gemas para crear un código y compartirlo en privado con su destinatario. Para canjearlo, introduce el código en la misma página. Cada código se usa una sola vez; no publiques ni compartas el código con personas no autorizadas.</p>
+          <p>Consulta las <a href="https://fluytapp.github.io/gift/#panel-terms">condiciones de tarjetas regalo</a> antes de comprar o canjear.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="chats" id="pregunta-24">
+        <summary>
+          <span class="q-text">¿Qué mensajes están cifrados de extremo a extremo?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>El cifrado de extremo a extremo se aplica al texto de los chats privados uno a uno cuando el destinatario ya tiene una clave pública. No cubre chats de grupo, stickers, archivos, Caja Fuerte ni conversaciones con Niggi. Si no hay clave pública, el mensaje puede enviarse sin cifrar. Lee los detalles en los <a href="https://fluytapp.github.io/terms/">Términos de uso</a> y la <a href="https://fluytapp.github.io/privacy/">Política de privacidad</a>.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-25">
+        <summary>
+          <span class="q-text">¿Cómo eliminar mi cuenta y qué ocurre con mis mensajes?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Ve a <strong>Ajustes → Cuenta → Eliminar cuenta</strong> y confirma con tu contraseña. Antes, exporta los datos y la clave privada E2EE que quieras conservar. La eliminación de la cuenta no garantiza que todos los chats, mensajes o archivos compartidos se borren automáticamente. Para solicitar la supresión de datos asociados, escribe a <a href="mailto:axolotlteamapp@gmail.com">axolotlteamapp@gmail.com</a>.</p>
+        </div></div>
+      </details>
+
+      <details class="faq-item" data-category="cuenta" id="pregunta-26">
+        <summary>
+          <span class="q-text">¿Cómo ocultar mi estado en línea en Fluyt?</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Abre <strong>Ajustes</strong> y activa <strong>Modo invisible</strong>. Mientras esté activado, tu estado se mostrará como desconectado. Puedes desactivarlo desde el mismo ajuste.</p>
+        </div></div>
+      </details>
+
+    </section>
+
+    <div class="no-results" id="noResults" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="21" y1="21" x2="16.5" y2="16.5"/>
+        <line x1="8.5" y1="8.5" x2="13.5" y2="13.5"/>
+        <line x1="13.5" y1="8.5" x2="8.5" y2="13.5"/>
+      </svg>
+      <p>No encontramos preguntas que coincidan.</p>
+      <small>Prueba con otras palabras o revisa las categorías.</small>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>¿Necesitas más ayuda? <a href="mailto:axolotlteamapp@gmail.com">axolotlteamapp@gmail.com</a></p>
+    <nav aria-label="Enlaces legales y de producto">
+      <a href="https://fluytapp.github.io/">Portal Fluyt</a> ·
+      <a href="https://fluytapp.github.io/web/">Fluyt Web</a> ·
+      <a href="https://fluytapp.github.io/gift/">Tarjetas regalo</a> ·
+      <a href="https://fluytapp.github.io/terms/">Términos</a> ·
+      <a href="https://fluytapp.github.io/privacy/">Privacidad</a>
+    </nav>
+    <p class="footer-copy">© 2026 Fluyt · Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 1 · JSON-LD FAQPage */
+      (function injectFaqJsonLd() {
+        var items = [];
+        document.querySelectorAll('.faq-item').forEach(function (el) {
+          var q = el.querySelector('summary .q-text');
+          var a = el.querySelector('.faq-answer-inner');
+          if (!q || !a) return;
+          items.push({
+            '@type': 'Question',
+            'name': q.textContent.trim().replace(/\s+/g, ' '),
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': a.textContent.trim().replace(/\s+/g, ' ')
+            }
+          });
+        });
+        if (!items.length) return;
+        var s = document.createElement('script');
+        s.type = 'application/ld+json';
+        s.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          'mainEntity': items
+        });
+        document.head.appendChild(s);
+      })();
+
+      /* 2 · Filtro y buscador */
+      var searchInput = document.getElementById('searchInput');
+      var clearBtn = document.getElementById('clearSearch');
+      var noResults = document.getElementById('noResults');
+      var categoriesContainer = document.getElementById('categoriesContainer');
+      var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+      var currentCategory = 'all';
+      var searchTerm = '';
+
+      function normalize(str) {
+        return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterFAQ() {
+        var term = normalize(searchTerm.trim());
+        var visible = 0;
+        faqItems.forEach(function (item) {
+          var cat = item.getAttribute('data-category');
+          var matchesCat = (currentCategory === 'all' || cat === currentCategory);
+          var matchesSearch = !term || normalize(item.textContent).indexOf(term) !== -1;
+          var show = matchesCat && matchesSearch;
+          item.hidden = !show;
+          if (show) visible++;
+        });
+        noResults.hidden = visible !== 0;
+      }
+
+      searchInput.addEventListener('input', function (e) {
+        searchTerm = e.target.value;
+        clearBtn.classList.toggle('visible', searchTerm.length > 0);
+        filterFAQ();
+      });
+
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && searchTerm) {
+          searchInput.value = '';
+          searchTerm = '';
+          clearBtn.classList.remove('visible');
+          filterFAQ();
+        }
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchTerm = '';
+        clearBtn.classList.remove('visible');
+        filterFAQ();
+        searchInput.focus();
+      });
+
+      categoriesContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        categoriesContainer.querySelectorAll('button[data-cat]').forEach(function (b) {
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        currentCategory = btn.getAttribute('data-cat');
+        filterFAQ();
+      });
+
+      /* 3 · Acordeón animado */
+      function setupAccordion() {
+        document.querySelectorAll('.faq-item').forEach(function (item) {
+          var summary = item.querySelector('summary');
+          var answer = item.querySelector('.faq-answer');
+
+          summary.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (item.open) closeItem(item, answer);
+            else openItem(item, answer);
+          });
+        });
+      }
+
+      function openItem(item, answer) {
+        item.classList.add('is-open');
+        item.open = true;
+        answer.style.height = '0px';
+        answer.style.overflow = 'hidden';
+        void answer.offsetHeight;
+        var target = answer.scrollHeight;
+        answer.style.transition = 'height 0.34s cubic-bezier(0.22, 0.9, 0.28, 1)';
+        answer.style.height = target + 'px';
+        answer.addEventListener('transitionend', function handler(ev) {
+          if (ev.propertyName !== 'height') return;
+          answer.removeEventListener('transitionend', handler);
+          answer.style.transition = '';
+          answer.style.height = '';
+          answer.style.overflow = '';
+        });
+      }
+
+      function closeItem(item, answer) {
+        item.classList.remove('is-open');
+        var start = answer.offsetHeight;
+        answer.style.height = start + 'px';
+        answer.style.overflow = 'hidden';
+        void answer.offsetHeight;
+        answer.style.transition = 'height 0.3s cubic-bezier(0.4, 0, 0.6, 1)';
+        answer.style.height = '0px';
+        answer.addEventListener('transitionend', function handler(ev) {
+          if (ev.propertyName !== 'height') return;
+          answer.removeEventListener('transitionend', handler);
+          item.open = false;
+          answer.style.transition = '';
+          answer.style.height = '';
+          answer.style.overflow = '';
+        });
+      }
+
+      if (!reduceMotion) setupAccordion();
+
+      /* 4 · Abrir por hash */
+      function openFromHash() {
+        var hash = window.location.hash;
+        if (!hash || hash.indexOf('#pregunta-') !== 0) return;
+        var el = document.getElementById(hash.substring(1));
+        if (!el || el.tagName !== 'DETAILS') return;
+        if (!el.open) {
+          el.open = true;
+          el.classList.add('is-open');
+        }
+        el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+
+    })();
+  </script>
+
+</body>
+</html>
