@@ -2,12 +2,12 @@
   "notices": [
     {
       "id": "ejemplo-aviso",
-      "title": "Título del aviso",
-      "body": "Escribe aquí el contenido que aparecerá en la app.",
+      "title": "hola",
+      "body": "esta es una prueba.",
       "date": "2026-12-06T10:00:00+01:00",
       "type": "Novedad",
-      "published": false,
-      "url": ""
+      "published": true,
+      "url": "https://fluytapp.github.io"
     }
   ]
 }
