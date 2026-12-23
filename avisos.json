@@ -8,6 +8,15 @@
       "type": "Novedad",
       "published": true,
       "url": ""
+    },
+    {
+      "id": "aviso-4.5",
+      "title": "Lanzamiento de Fluyt 4.5",
+      "body": "Nuevas funciones y mejoras dentro de la app móvil. Pulsa para descargar ahora.",
+      "date": "2027-01-01T10:00:00+01:00",
+      "type": "Novedad",
+      "published": true,
+      "url": "https://github.com/fluytapp/fluytapp.github.io/releases/download/4.5/fluyt.apk"
     }
   ]
 }
